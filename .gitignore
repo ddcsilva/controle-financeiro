@@ -1,0 +1,44 @@
+# Dados e configurações da máquina
+/.local/
+/.claude/
+/.cursor/
+/.vscode/
+/.gitignore.txt
+.env
+.env.*
+!.env.example
+*.local.json
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.mdf
+*.ldf
+*.bak
+*.key
+*.pem
+*.pfx
+*.p12
+*.log
+
+# Visual Studio e .NET
+**/.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.pubxml
+TestResults/
+
+# Angular e testes
+node_modules/
+.angular/
+dist/
+coverage/
+playwright-report/
+test-results/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
