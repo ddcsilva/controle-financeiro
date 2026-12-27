@@ -9,14 +9,16 @@ namespace ControleFinanceiro.DAL.Mapeamentos
         public void Configure(EntityTypeBuilder<Cartao> builder)
         {
             builder.HasKey(c => c.CartaoId);
+            // Preserva o índice simples da migração original além dos índices compostos.
+            builder.HasIndex(c => c.UsuarioId);
 
             builder.Property(c => c.Nome).IsRequired().HasMaxLength(20);
-            builder.HasIndex(c => c.Nome).IsUnique();
+            builder.HasIndex(c => new { c.UsuarioId, c.Nome }).IsUnique();
 
             builder.Property(c => c.Bandeira).IsRequired().HasMaxLength(15);
 
             builder.Property(c => c.Numero).IsRequired().HasMaxLength(20);
-            builder.HasIndex(c => c.Numero).IsUnique();
+            builder.HasIndex(c => new { c.UsuarioId, c.Numero }).IsUnique();
 
             builder.Property(c => c.Limite).IsRequired();
 

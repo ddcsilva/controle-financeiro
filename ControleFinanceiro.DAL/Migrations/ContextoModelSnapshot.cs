@@ -50,10 +50,10 @@ namespace ControleFinanceiro.DAL.Migrations
 
                     b.HasKey("CartaoId");
 
-                    b.HasIndex("Nome")
+                    b.HasIndex("UsuarioId", "Nome")
                         .IsUnique();
 
-                    b.HasIndex("Numero")
+                    b.HasIndex("UsuarioId", "Numero")
                         .IsUnique();
 
                     b.HasIndex("UsuarioId");
