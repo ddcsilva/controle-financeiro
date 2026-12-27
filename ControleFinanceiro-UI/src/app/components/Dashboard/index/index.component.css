@@ -1,0 +1,10 @@
+:host { display: block; padding: 30px; }
+.divDashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 24px;
+}
+mat-card { flex-direction: row; align-items: center; gap: 20px; padding: 18px; }
+mat-icon { font-size: 46px; width: 46px; height: 46px; flex-shrink: 0; }
+.anos { display: flex; justify-content: flex-end; margin: 50px 0 10px; }
+.divGrafico { position: relative; height: clamp(320px, 50vh, 660px); }

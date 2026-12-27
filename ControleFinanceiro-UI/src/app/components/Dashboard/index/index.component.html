@@ -1,0 +1,45 @@
+@if (resumo$ | async; as resumo) {
+  <div class="divDashboard">
+    <mat-card>
+      <mat-icon>credit_card</mat-icon>
+      <span
+        >{{ resumo.qtdCartoes }}
+        {{ resumo.qtdCartoes === 1 ? 'cartão cadastrado' : 'cartões cadastrados' }}</span
+      >
+    </mat-card>
+    <mat-card>
+      <mat-icon>trending_up</mat-icon>
+      <span>Ganhos de R$ {{ resumo.ganhoTotal }}</span>
+    </mat-card>
+    <mat-card>
+      <mat-icon>trending_down</mat-icon>
+      <span>Despesas de R$ {{ resumo.despesaTotal }}</span>
+    </mat-card>
+    <mat-card>
+      <mat-icon>account_balance</mat-icon>
+      <span>Saldo de R$ {{ resumo.saldo }}</span>
+    </mat-card>
+  </div>
+}
+<div class="anos">
+  <mat-form-field appearance="outline">
+    <mat-label>Selecione o ano</mat-label>
+    <mat-select [formControl]="ano">
+      @for (opcao of anos; track opcao) {
+        <mat-option [value]="opcao">{{ opcao }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+</div>
+@if (grafico$ | async; as grafico) {
+  <div class="divGrafico">
+    <canvas
+      baseChart
+      type="line"
+      [data]="grafico"
+      [options]="opcoes"
+      role="img"
+      [attr.aria-label]="'Ganhos e despesas mensais de ' + ano.value"
+    ></canvas>
+  </div>
+}
