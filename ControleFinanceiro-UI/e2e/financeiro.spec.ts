@@ -11,12 +11,46 @@ const foto = {
   ),
 };
 
+async function conferirLargura(page: Page) {
+  const largos = await page
+    .locator(
+      'body, mat-sidenav-content, main, form, .surface, .page-title, .fields, .input-shell, table:not(.sr-only)',
+    )
+    .evaluateAll((elementos) =>
+      elementos
+        .filter((el) => el.scrollWidth > el.clientWidth + 2)
+        .map((el) => el.tagName + '.' + el.className),
+    );
+  expect(largos, 'Contêineres com rolagem horizontal em ' + page.url()).toEqual([]);
+}
+
+async function abrirMenu(page: Page) {
+  const abrir = page.getByRole('button', { name: 'Abrir menu' });
+  if (await abrir.isVisible()) await abrir.click();
+}
+
+async function sair(page: Page) {
+  await abrirMenu(page);
+  await page.locator('#menu-principal').getByRole('button', { name: 'Sair da conta' }).click();
+  await page.waitForURL('**/usuarios/loginusuario');
+}
+
 function tela(page: Page) {
   const campo = (nome: string) => page.locator(`[formcontrolname="${nome}"]`);
   const linha = (texto: string) => page.locator('tbody tr').filter({ hasText: texto });
   const ir = async (rota: string) => {
-    await page.locator(`[routerlink="/${rota}"]`).click();
+    if (
+      rota.includes('/listagem') ||
+      rota === 'dashboard/index' ||
+      rota === 'usuarios/atualizarusuario'
+    ) {
+      await abrirMenu(page);
+      await page.locator(`#menu-principal nav a[href="/${rota}"]`).click();
+    } else {
+      await page.locator(`main a[href="/${rota}"]`).click();
+    }
     await page.waitForURL('**/' + rota);
+    await conferirLargura(page);
   };
   const preencher = async (dados: Record<string, string>) => {
     for (const [nome, valor] of Object.entries(dados)) await campo(nome).fill(valor);
@@ -26,6 +60,7 @@ function tela(page: Page) {
     await page.getByRole('option').filter({ hasText: valor }).click();
   };
   const enviar = async (destino: string) => {
+    await conferirLargura(page);
     await page.locator('button[type=submit]').click();
     await page.waitForURL('**/' + destino, { timeout: 8000 });
   };
@@ -44,13 +79,19 @@ function tela(page: Page) {
     await expect(page.locator('canvas')).toBeVisible();
   };
   const editar = async (registro: string, dados: Record<string, string>, destino: string) => {
-    await linha(registro).getByText('edit', { exact: true }).click();
+    await linha(registro)
+      .getByRole('link', { name: /^Editar / })
+      .click();
     await preencher(dados);
     await enviar(destino);
   };
   const excluir = async (registro: string, confirmar = true) => {
-    await linha(registro).getByText('delete_forever', { exact: true }).click();
-    await page.getByRole('button', { name: confirmar ? 'Sim' : 'Não', exact: true }).click();
+    await linha(registro)
+      .getByRole('button', { name: /^Excluir / })
+      .click();
+    await page
+      .getByRole('button', { name: confirmar ? 'Excluir' : 'Cancelar', exact: true })
+      .click();
     await expect(page.getByRole('dialog')).toHaveCount(0);
     if (confirmar) await expect(linha(registro)).toHaveCount(0);
     else await expect(linha(registro)).toBeVisible();
@@ -79,25 +120,30 @@ test('cadastro, foto, perfil, permissões e troca de conta', async ({ page }) =>
   await expect(page.getByText('Cartão já cadastrado.')).toBeVisible();
   await page.getByRole('button', { name: 'Voltar' }).click();
   await expect(linha('Pessoal')).toHaveCount(1);
-  await page.getByText('Logout', { exact: true }).click();
+  await sair(page);
   await cadastrar('segundo', '11111111111', senha);
-  await expect(page.locator('[routerlink="/funcoes/listagemfuncoes"]')).toHaveCount(0);
-  await expect(page.getByText('0 cartões cadastrados')).toBeVisible();
+  await expect(page.locator('a[href="/funcoes/listagemfuncoes"]')).toHaveCount(0);
+  await expect(page.locator('.metric[href="/cartoes/listagemcartoes"] strong')).toHaveText(
+    '0 cadastrados',
+  );
   await ir('cartoes/listagemcartoes');
   await expect(page.locator('mat-progress-bar')).toHaveCount(0);
   await expect(page.locator('tbody tr')).toHaveCount(0);
-  await page.getByText('Logout', { exact: true }).click();
+  await sair(page);
   await preencher({ email: 'primeiro@example.com', senha: randomUUID() });
   await page.locator('button[type=submit]').click();
   await expect(page.getByText('Usuário ou senha inválidos.')).toBeVisible();
   await preencher({ email: 'primeiro@example.com', senha });
   await enviar('dashboard/index');
   await page.reload();
-  await expect(page.getByText('1 cartão cadastrado')).toBeVisible();
+  await expect(page.locator('.metric[href="/cartoes/listagemcartoes"] strong')).toHaveText(
+    '1 cadastrado',
+  );
   await ir('usuarios/atualizarusuario');
   await expect(campo('profissao')).toHaveValue('Engenheiro');
   await page.context().clearCookies();
-  await page.locator('[routerlink="/cartoes/listagemcartoes"]').click();
+  await abrirMenu(page);
+  await page.locator('#menu-principal a[href="/cartoes/listagemcartoes"]').click();
   await expect(page).toHaveURL(/usuarios\/loginusuario$/);
   await expect(campo('email')).toBeVisible();
 });
@@ -128,9 +174,17 @@ test('funções, categorias, cartões, ganhos, despesas e painel anual', async (
   }
   await editar('Mercado', { nome: 'Compras' }, 'categorias/listagemcategorias');
   await expect(linha('Compras')).toBeVisible();
-  await page.getByRole('columnheader', { name: 'Nome' }).click();
+  async function ordenarNome() {
+    const nome = page.getByRole('columnheader', { name: 'Nome' });
+    if (await nome.isVisible()) await nome.click();
+    else {
+      await page.getByRole('button', { name: 'Ordenar registros' }).click();
+      await page.getByRole('menuitem', { name: 'Nome' }).click();
+    }
+  }
+  await ordenarNome();
   await expect(page.locator('tbody tr').first()).toContainText('Compras');
-  await page.getByRole('columnheader', { name: 'Nome' }).click();
+  await ordenarNome();
   await expect(page.locator('tbody tr').first()).toContainText('Salário');
   const filtro = page.locator('mat-sidenav-content input');
   await filtro.fill('comp');
@@ -150,7 +204,7 @@ test('funções, categorias, cartões, ganhos, despesas e painel anual', async (
   await expect(campo('numero')).toHaveValue('4111 1111 1111 1111');
   await enviar('cartoes/listagemcartoes');
   await editar('Cartão Visa', { limite: '1800' }, 'cartoes/listagemcartoes');
-  await expect(linha('Cartão Visa')).toContainText('1800');
+  await expect(linha('Cartão Visa')).toContainText('1.800,00');
 
   for (const ganho of [true, false]) {
     const lista = ganho ? 'ganhos/listagemganhos' : 'despesas/listagemdespesas';
@@ -162,15 +216,17 @@ test('funções, categorias, cartões, ganhos, despesas e painel anual', async (
     const descricao = ganho ? 'Salário de teste' : 'Compras de teste';
     await preencher({ descricao, valor: ganho ? '3000' : '12.75', dia: '5', ano: String(ano) });
     await enviar(lista);
-    const valor = ganho ? '3500' : '245.5';
+    const valor = ganho ? '3500' : '245,50';
     await editar(descricao, { valor }, lista);
-    await expect(linha(descricao)).toContainText(valor);
+    await expect(linha(descricao)).toContainText(ganho ? '3.500,00' : '245,50');
   }
   await ir('dashboard/index');
-  await expect(page.getByText('Ganhos de R$ 3500')).toBeVisible();
-  await expect(page.getByText('Despesas de R$ 245.5')).toBeVisible();
-  await expect(page.getByText('Saldo de R$ 3254.5')).toBeVisible();
+  await expect(page.locator('.metric').getByText('R$ 3.500,00')).toBeVisible();
+  await expect(page.locator('.metric').getByText('R$ 245,50')).toBeVisible();
+  await expect(page.locator('.metric').getByText('R$ 3.254,50')).toBeVisible();
   await expect(page.locator('canvas')).toBeVisible();
+  await conferirLargura(page);
+  await expect(page.locator('.movement')).toHaveCount(2);
   await page.locator('mat-select').click();
   const anual = page.waitForResponse(
     (r) => r.url().includes('PegarDadosAnuais') && r.url().endsWith('/' + (ano - 1)),
@@ -181,8 +237,10 @@ test('funções, categorias, cartões, ganhos, despesas e painel anual', async (
     'Ganhos e despesas mensais de ' + (ano - 1),
   );
   await ir('categorias/listagemcategorias');
-  await linha('Compras').getByText('delete_forever').click();
-  await page.getByRole('button', { name: 'Sim', exact: true }).click();
+  await linha('Compras')
+    .getByRole('button', { name: /^Excluir / })
+    .click();
+  await page.getByRole('button', { name: 'Excluir', exact: true }).click();
   await expect(page.getByText('A categoria está em uso.')).toBeVisible();
   await expect(linha('Compras')).toBeVisible();
   await ir('despesas/listagemdespesas');
@@ -195,7 +253,7 @@ test('funções, categorias, cartões, ganhos, despesas e painel anual', async (
   await ir('categorias/listagemcategorias');
   await excluir('Compras');
   await ir('dashboard/index');
-  await expect(page.getByText('Saldo de R$ 0')).toBeVisible();
+  await expect(page.locator('.balance').getByText('R$ 0,00')).toBeVisible();
   expect(erros).toEqual([]);
 });
 
@@ -216,8 +274,21 @@ test('paginação, busca em todas as páginas e retorno à primeira página', as
   }
   const registros = page.locator('tbody tr');
   await expect(registros).toHaveCount(5);
+  const grade = page.getByRole('button', { name: 'Ver em grade' });
+  if (await grade.isVisible()) {
+    await grade.click();
+    await expect(grade).toHaveAttribute('aria-pressed', 'true');
+    await conferirLargura(page);
+    await page.getByRole('button', { name: 'Ver em lista' }).click();
+  }
+  await page.getByRole('button', { name: 'Ordenar registros' }).click();
+  await page.getByRole('menuitem', { name: 'Nome' }).click();
+  await expect(registros.first()).toContainText('Cartão 1');
+  await page.getByRole('button', { name: 'Ordenar registros' }).click();
+  await page.getByRole('menuitem', { name: 'Nome' }).click();
+  await expect(registros.first()).toContainText('Cartão 6');
   const primeiro = await registros.first().locator('td').nth(2).innerText();
-  await page.getByRole('button', { name: 'Next page' }).click();
+  await page.getByRole('button', { name: 'Próxima página' }).click();
   await expect(registros).toHaveCount(1);
   await expect(linha(primeiro)).toHaveCount(0);
   const filtro = page.locator('mat-sidenav-content input');
@@ -225,4 +296,38 @@ test('paginação, busca em todas as páginas e retorno à primeira página', as
   await expect(linha(primeiro)).toBeVisible();
   await filtro.clear();
   await expect(registros).toHaveCount(5);
+});
+
+test('atalhos, menu por teclado e mudança de largura durante a navegação', async ({ page }) => {
+  const { cadastrar } = tela(page);
+  await page.goto('/');
+  await cadastrar('navegacao', '00000000000', randomUUID() + 'Aa1!');
+  const alternar = page.locator('header button[aria-controls="menu-principal"]');
+  if ((await alternar.getAttribute('aria-expanded')) === 'true') {
+    await alternar.press('Enter');
+    await expect(alternar).toHaveAttribute('aria-expanded', 'false');
+    await alternar.press('Enter');
+    await expect(alternar).toHaveAttribute('aria-expanded', 'true');
+  }
+  await page.setViewportSize({ width: 320, height: 640 });
+  await expect(alternar).toHaveAttribute('aria-expanded', 'false');
+  await conferirLargura(page);
+  await alternar.press('Enter');
+  const fechar = page.getByRole('button', { name: 'Fechar menu' });
+  await expect(fechar).toBeVisible();
+  await fechar.press('Escape');
+  await expect(alternar).toHaveAttribute('aria-expanded', 'false');
+  await page.getByRole('button', { name: 'Novo lançamento' }).click();
+  await page.getByRole('menuitem', { name: 'Novo ganho' }).click();
+  await page.waitForURL('**/ganhos/novoganho');
+  await conferirLargura(page);
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.getByRole('button', { name: 'Opções da conta' }).click();
+  await page.getByRole('menuitem', { name: 'Meu perfil' }).click();
+  await page.waitForURL('**/usuarios/atualizarusuario');
+  await expect(page.locator('[formcontrolname=username]')).toHaveValue('navegacao');
+  await conferirLargura(page);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await expect(alternar).toHaveAttribute('aria-expanded', 'true');
+  await conferirLargura(page);
 });

@@ -1,0 +1,127 @@
+.access {
+  display: grid;
+  grid-template-columns: 49% 51%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: white;
+}
+.brand {
+  grid-area: 1/1;
+  align-self: start;
+  position: relative;
+  z-index: 1;
+  color: white;
+  font-size: 1.28rem;
+  margin: clamp(30px, 4vw, 60px);
+}
+aside {
+  grid-area: 1/1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(ellipse at 55% 44%, #49348a 0%, #272448 39%, #171932 72%);
+  color: white;
+  padding: 105px 0 64px;
+}
+aside img {
+  width: 98%;
+  max-width: 740px;
+}
+aside p {
+  margin: -1vw 0 0;
+  text-align: center;
+  font-weight: 720;
+  font-size: clamp(2rem, 3vw, 3.2rem);
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  color: white;
+}
+main {
+  display: grid;
+  place-items: center;
+  padding: 52px clamp(32px, 5.5vw, 100px);
+  min-width: 0;
+}
+.auth-body {
+  width: min(100%, 410px);
+}
+:host-context(app-registrar-usuario) .auth-body {
+  width: min(100%, 550px);
+}
+@media (max-width: 1050px) {
+  .access {
+    grid-template-columns: 41% 59%;
+  }
+  main {
+    padding-inline: 32px;
+  }
+}
+@media (max-width: 820px) {
+  .access {
+    display: flex;
+    flex-direction: column;
+    background: var(--canvas);
+  }
+  .brand {
+    color: white;
+    font-size: 1.1rem;
+    align-self: center;
+    margin: 32px 0;
+  }
+  .brand img {
+    width: 36px;
+    height: 36px;
+  }
+  aside {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 220px;
+    background:
+      linear-gradient(160deg, #201e42fa, #27205291),
+      url('/assets/linhas.svg') center 42% / cover,
+      #201e42;
+    padding: 0;
+  }
+  aside p,
+  aside img {
+    display: none;
+  }
+  main {
+    z-index: 1;
+    padding: 4px 18px 30px;
+  }
+  .auth-body {
+    border-radius: 20px;
+    padding: 32px clamp(20px, 5vw, 42px);
+    box-shadow: 0 8px 25px #1f1b4910;
+    background: white;
+    width: min(100%, 490px);
+  }
+}
+@media (max-width: 365px) {
+  main {
+    padding-inline: 10px;
+  }
+  .auth-body {
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 820px) and (min-height: 700px) {
+  :host-context(app-login-usuario) .brand {
+    margin: 24px 0 0;
+  }
+  :host-context(app-login-usuario) aside {
+    height: calc(150px + min(22vh, 205px));
+    justify-content: flex-start;
+    padding-top: 54px;
+    background: radial-gradient(ellipse at 50% 63%, #49348a, #201e42 70%);
+  }
+  :host-context(app-login-usuario) aside img {
+    display: block;
+    height: min(23vh, 215px);
+  }
+  :host-context(app-login-usuario) main {
+    margin-top: min(22vh, 205px);
+  }
+}

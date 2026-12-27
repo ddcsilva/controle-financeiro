@@ -1,0 +1,115 @@
+@if (formulario) {
+  <form [formGroup]="formulario" (ngSubmit)="EnviarFormulario()">
+    <app-editor
+      [titulo]="editando ? 'Editar despesa' : 'Nova despesa'"
+      detalhe="Informe o cartão, o valor e a data da despesa."
+      secao="Dados da despesa"
+      icone="trendingDown"
+      [invalido]="formulario.invalid"
+      [erros]="erros"
+      (voltar)="VoltarListagem()"
+    >
+      <app-campo campo="descricao" rotulo="Descrição" [controle]="propriedade.descricao">
+        <input
+          id="descricao"
+          formControlName="descricao"
+          type="text"
+          placeholder="Ex. Compras do mês"
+          required
+          aria-describedby="descricao-erro"
+          maxlength="50"
+        />
+      </app-campo>
+      <app-campo campo="valor" rotulo="Valor" [controle]="propriedade.valor">
+        <span>R$</span>
+        <input
+          id="valor"
+          formControlName="valor"
+          type="text"
+          placeholder="0,00"
+          required
+          aria-describedby="valor-erro"
+          inputmode="decimal"
+        />
+      </app-campo>
+      <app-campo campo="categoriaId" rotulo="Categoria" [controle]="propriedade.categoriaId">
+        <mat-select
+          id="categoriaId"
+          formControlName="categoriaId"
+          aria-labelledby="categoriaId-label"
+          placeholder="Selecione"
+          required
+        >
+          @for (categoria of categorias; track categoria.categoriaId) {
+            <mat-option [value]="categoria.categoriaId">{{ categoria.nome }}</mat-option>
+          }
+        </mat-select>
+      </app-campo>
+      <app-campo campo="cartaoId" rotulo="Cartão" [controle]="propriedade.cartaoId">
+        <mat-select
+          id="cartaoId"
+          formControlName="cartaoId"
+          aria-labelledby="cartaoId-label"
+          placeholder="Selecione"
+          required
+        >
+          @for (cartao of cartoes; track cartao.cartaoId) {
+            <mat-option [value]="cartao.cartaoId">
+              {{ cartao.nome }} · {{ cartao.numero }}
+            </mat-option>
+          }
+        </mat-select>
+      </app-campo>
+      @if (categorias?.length === 0) {
+        <p class="wide hint">
+          Ainda não há categorias de despesa. Peça ao administrador para cadastrar uma em
+          Categorias.
+        </p>
+      }
+      @if (cartoes?.length === 0) {
+        <p class="wide hint">Cadastre um cartão em Cartões antes de lançar a despesa.</p>
+      }
+      <div class="date-fields wide">
+        <app-campo campo="dia" rotulo="Dia" [controle]="propriedade.dia">
+          <input
+            id="dia"
+            formControlName="dia"
+            type="text"
+            placeholder="DD"
+            required
+            aria-describedby="dia-erro"
+            inputmode="numeric"
+            maxlength="2"
+          />
+        </app-campo>
+        <app-campo campo="mesId" rotulo="Mês" [controle]="propriedade.mesId">
+          <mat-select
+            id="mesId"
+            formControlName="mesId"
+            aria-labelledby="mesId-label"
+            placeholder="Selecione"
+            required
+          >
+            @for (mes of meses; track mes.mesId) {
+              <mat-option [value]="mes.mesId">{{ mes.nome }}</mat-option>
+            }
+          </mat-select>
+        </app-campo>
+        <app-campo campo="ano" rotulo="Ano" [controle]="propriedade.ano">
+          <input
+            id="ano"
+            formControlName="ano"
+            type="text"
+            placeholder="AAAA"
+            required
+            aria-describedby="ano-erro"
+            inputmode="numeric"
+            maxlength="4"
+          />
+        </app-campo>
+      </div>
+    </app-editor>
+  </form>
+} @else {
+  <mat-progress-bar mode="indeterminate" aria-label="Carregando formulário" />
+}

@@ -8,44 +8,25 @@ import { Router } from '@angular/router';
 import { Mes } from './../../../models/Mes';
 import { Categoria } from 'src/app/models/Categoria';
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { MatProgressBar } from '@angular/material/progress-bar';
-import {
-  MatCard,
-  MatCardHeader,
-  MatCardTitle,
-  MatCardContent,
-  MatCardActions,
-} from '@angular/material/card';
-import { MatDivider } from '@angular/material/divider';
-import { MatFormField, MatLabel, MatError } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
-import { MatSelect, MatOption } from '@angular/material/select';
-import { MatButton } from '@angular/material/button';
 
+import { CampoComponent, EditorComponent } from 'src/app/components/ui/formulario';
+import { MatSelect, MatOption } from '@angular/material/select';
+import { MatProgressBar } from '@angular/material/progress-bar';
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-novo-ganho',
-  templateUrl: './novo-ganho.component.html',
-  styleUrls: ['../listagem-ganhos/listagem-ganhos.component.css'],
+  templateUrl: '../editor.html',
   imports: [
-    MatProgressBar,
-    MatCard,
-    MatCardHeader,
-    MatCardTitle,
     ReactiveFormsModule,
-    MatDivider,
-    MatCardContent,
-    MatFormField,
-    MatLabel,
-    MatInput,
-    MatError,
+    CampoComponent,
+    EditorComponent,
+    MatProgressBar,
     MatSelect,
     MatOption,
-    MatCardActions,
-    MatButton,
   ],
 })
 export class NovoGanhoComponent implements OnInit {
+  readonly editando = false;
   private router = inject(Router);
   private ganhosService = inject(GanhosService);
   private categoriasService = inject(CategoriasService);
@@ -90,7 +71,8 @@ export class NovoGanhoComponent implements OnInit {
 
   EnviarFormulario(): void {
     this.erros = [];
-    const ganho = this.formulario.value;
+    const ganho = { ...this.formulario.value };
+    if (typeof ganho.valor === 'string') ganho.valor = ganho.valor.replace(',', '.');
     this.ganhosService.NovoGanho(ganho).subscribe({
       next: (resultado) => {
         this.router.navigate(['/ganhos/listagemganhos']);

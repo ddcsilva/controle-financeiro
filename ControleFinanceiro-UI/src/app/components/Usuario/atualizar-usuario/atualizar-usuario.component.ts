@@ -6,32 +6,21 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { UsuariosService } from './../../../services/usuarios.service';
 import { Router } from '@angular/router';
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { MatProgressBar } from '@angular/material/progress-bar';
-import { MatDivider } from '@angular/material/divider';
-import { MatButton } from '@angular/material/button';
-import { MatCard, MatCardHeader, MatCardTitle, MatCardContent } from '@angular/material/card';
-import { MatFormField, MatLabel, MatError } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
-import { NgxMaskDirective } from 'ngx-mask';
 
+import { CampoComponent, EditorComponent } from 'src/app/components/ui/formulario';
+import { NgxMaskDirective } from 'ngx-mask';
+import { MatProgressBar } from '@angular/material/progress-bar';
+import { IconComponent } from 'src/app/components/ui/icon';
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-atualizar-usuario',
   templateUrl: './atualizar-usuario.component.html',
-  styleUrls: ['./atualizar-usuario.component.css'],
   imports: [
-    MatProgressBar,
-    MatDivider,
     ReactiveFormsModule,
-    MatButton,
-    MatCard,
-    MatCardHeader,
-    MatCardTitle,
-    MatCardContent,
-    MatFormField,
-    MatLabel,
-    MatInput,
-    MatError,
+    CampoComponent,
+    EditorComponent,
+    MatProgressBar,
+    IconComponent,
     NgxMaskDirective,
   ],
 })
@@ -42,7 +31,6 @@ export class AtualizarUsuarioComponent implements OnInit {
 
   formulario: FormGroup;
   usuarioId: string = sessionStorage.getItem('UsuarioId') ?? '';
-  emailUsuario: string;
   urlFoto: string;
   foto: File | null = null;
   fotoAnterior: string;
@@ -51,7 +39,6 @@ export class AtualizarUsuarioComponent implements OnInit {
   ngOnInit(): void {
     this.erros = [];
     this.usuariosService.PegarUsuarioPeloId(this.usuarioId).subscribe((resultado) => {
-      this.emailUsuario = resultado.email;
       this.fotoAnterior = resultado.foto;
       this.urlFoto = 'data:image/png;base64,' + resultado.foto;
 

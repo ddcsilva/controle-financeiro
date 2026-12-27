@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" fill="none">
+  <defs>
+    <linearGradient id="face" x1="0" y1="0" x2=".92" y2=".92">
+      <stop stop-color="#c2b0ff"/><stop offset=".36" stop-color="#8662ff"/><stop offset=".72" stop-color="#6541e5"/><stop offset="1" stop-color="#3821ad"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff"/><stop offset=".4" stop-color="#c3aaff"/><stop offset=".6" stop-color="#674fe1"/><stop offset=".84" stop-color="#ae9cff"/><stop offset="1" stop-color="#5135d2"/>
+    </linearGradient>
+    <linearGradient id="back" x1="0" y1="0" x2=".84" y2="1">
+      <stop stop-color="#a3b3ff"/><stop offset=".35" stop-color="#555999"/><stop offset=".56" stop-color="#343673"/><stop offset="1" stop-color="#272353"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#fff"/><stop offset=".31" stop-color="#e0d7ff"/><stop offset=".55" stop-color="#b3adf4"/><stop offset=".69" stop-color="#fff"/><stop offset="1" stop-color="#e0ccff"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#ffeb9f"/><stop offset=".33" stop-color="#fff3cb"/><stop offset=".61" stop-color="#ffcd67"/><stop offset="1" stop-color="#ff9739"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff6b9"/><stop offset=".35" stop-color="#efa52c"/><stop offset=".52" stop-color="#fff0ad"/><stop offset=".72" stop-color="#ffbc4b"/><stop offset="1" stop-color="#b26020"/>
+    </linearGradient>
+    <clipPath id="card"><rect width="369" height="224" rx="23"/></clipPath>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="220%">
+      <feDropShadow dx="1" dy="21" stdDeviation="16" flood-color="#090234" flood-opacity=".45"/>
+    </filter>
+    <g id="coin">
+      <path d="M0 -62H-11A62 62 0 0 0 -11 62H0Z" fill="url(#rim)"/>
+      <circle r="61" fill="url(#gold)" stroke="#fff5ce" stroke-width="2"/>
+      <circle r="51" fill="url(#gold)" stroke="#ed9c2d" stroke-width="3"/>
+      <circle r="48" stroke="#ffed9e" stroke-width="2"/>
+      <path id="dollar" d="M18-19C10-31-16-29-16-13C-16 2 19-3 19 13C19 29-9 32-19 19M0-34V35" stroke="#df8b28" stroke-linecap="round" stroke-width="9"/>
+      <use href="#dollar" transform="translate(2.5 -2)" stroke="#ffedaf" style="filter:brightness(1.32)"/>
+    </g>
+    <path id="shine" d="M0 -19Q1-2 14 0Q1 2 0 19Q-1 2 -14 0Q-1-2 0-19" fill="#e8deff"/>
+    <g id="group" fill="white"><circle r="4"/><circle cx="15" r="4"/><circle cx="30" r="4"/><circle cx="45" r="4"/></g>
+    <path id="wave" d="M50 254C234 255 254-118 438 42" stroke="#f4edff" stroke-width=".9"/>
+    <g id="set">
+      <use href="#wave"/><use href="#wave" y="5"/><use href="#wave" y="10"/><use href="#wave" y="15"/><use href="#wave" y="20"/>
+    </g>
+  </defs>
+  <g stroke="#d7bcff" stroke-opacity=".21">
+    <ellipse cx="358" cy="265" rx="335" ry="116" transform="rotate(-24 358 265)"/>
+    <ellipse cx="358" cy="265" rx="275" ry="165" transform="rotate(26 358 265)"/>
+    <circle cx="358" cy="264" r="227" stroke-opacity=".1"/>
+  </g>
+  <g filter="url(#shadow)">
+    <g transform="translate(234 84) rotate(13)">
+      <rect width="340" height="218" rx="22" y="6" fill="#37336a"/>
+      <rect width="340" height="218" rx="22" fill="url(#back)" stroke="url(#metal)" stroke-width="1.4"/>
+      <path fill="#17163d" opacity=".76" d="M0 38h340v44H0z"/>
+    </g>
+    <g transform="translate(137 209) rotate(-15)">
+      <rect width="369" height="224" rx="23" y="8" fill="#3b2999"/>
+      <rect width="369" height="224" rx="23" y="4" fill="url(#edge)"/>
+      <rect width="369" height="224" rx="23" fill="url(#face)" stroke="url(#metal)" stroke-width="1.6"/>
+      <g clip-path="url(#card)">
+        <g opacity=".30">
+          <use href="#set"/><use href="#set" y="25"/><use href="#set" y="50"/><use href="#set" y="75"/><use href="#set" y="100"/><use href="#set" y="125"/><use href="#set" y="150"/><use href="#set" y="175"/>
+        </g>
+        <path d="M110 234Q212-6 388 11V-4H-1V231Z" fill="#e8e1ff" opacity=".085"/>
+      </g>
+      <g transform="translate(34 40)">
+        <rect x="-1" y="-1" width="57" height="42" rx="8" fill="url(#metal)" stroke="white" stroke-width="1.5"/>
+        <path d="M18 0v8l-5 6v11l5 6v10M37 0v8l5 6v11l-5 6v10M0 14h13M0 25h13M42 14h13M42 25h13M18 8h19M18 31h19" stroke="#8983bd"/>
+      </g>
+      <path d="M106 54q4 6 0 12m5-16q7 10 0 20m6-24q9 14 0 28m6-32q12 18 0 36" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+      <g transform="translate(40 133)">
+        <use href="#group"/><use href="#group" x="76"/><use href="#group" x="152"/><use href="#group" x="228"/>
+      </g>
+      <rect x="34" y="177" width="103" height="9" rx="4.5" fill="#dcd0ff"/>
+      <rect x="146" y="177" width="38" height="9" rx="4.5" fill="#c3adff"/>
+      <circle cx="298" cy="178" r="21" fill="white" fill-opacity=".94"/>
+      <circle cx="319" cy="178" r="21" fill="#e9caff" fill-opacity=".65"/>
+    </g>
+    <use href="#coin" transform="translate(539 342) rotate(26) scale(.88 1.14)"/>
+    <use href="#coin" transform="translate(165 138) rotate(-29) scale(.48 .72)"/>
+  </g>
+  <use href="#shine" x="600" y="197"/><use href="#shine" x="236" y="447"/>
+  <use href="#shine" transform="translate(111 283) scale(.6)"/><use href="#shine" transform="translate(398 80) scale(.6)"/>
+  <g fill="#b89dff"><circle cx="466" cy="456" r="4"/><circle cx="201" cy="78" r="3"/><circle cx="640" cy="265" r="5"/><circle cx="77" cy="396" r="5"/></g>
+</svg>

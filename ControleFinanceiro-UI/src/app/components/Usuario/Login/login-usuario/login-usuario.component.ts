@@ -4,33 +4,25 @@ import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angula
 import { Router, RouterLink } from '@angular/router';
 import { UsuariosService } from './../../../../services/usuarios.service';
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { MatDivider } from '@angular/material/divider';
-import { MatCard, MatCardHeader, MatCardTitle, MatCardContent } from '@angular/material/card';
-import { MatFormField, MatLabel, MatError } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
-import { MatButton } from '@angular/material/button';
 
+import { CampoComponent, ErrosComponent } from 'src/app/components/ui/formulario';
+import { IconComponent } from 'src/app/components/ui/icon';
+import { AcessoComponent } from 'src/app/components/ui/acesso';
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-login-usuario',
   templateUrl: './login-usuario.component.html',
-  styleUrls: ['./login-usuario.component.css'],
   imports: [
-    MatDivider,
-    MatCard,
-    MatCardHeader,
-    MatCardTitle,
-    MatCardContent,
     ReactiveFormsModule,
-    MatFormField,
-    MatLabel,
-    MatInput,
-    MatError,
-    MatButton,
+    CampoComponent,
+    ErrosComponent,
+    IconComponent,
+    AcessoComponent,
     RouterLink,
   ],
 })
 export class LoginUsuarioComponent implements OnInit {
+  mostrarSenha = false;
   private usuariosService = inject(UsuariosService);
   private router = inject(Router);
 

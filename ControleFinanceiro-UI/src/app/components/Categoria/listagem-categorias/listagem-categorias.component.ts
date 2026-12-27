@@ -1,6 +1,5 @@
 import { Tabela } from '../../tabela';
 import { Categoria } from '../../../models/Categoria';
-import { ReactiveFormsModule } from '@angular/forms';
 import { CategoriasService } from './../../../services/categorias.service';
 import { Component, OnInit, inject, ViewChild } from '@angular/core';
 import {
@@ -17,49 +16,32 @@ import {
 } from '@angular/material/table';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort, MatSortHeader } from '@angular/material/sort';
-import { MatProgressBar } from '@angular/material/progress-bar';
-import { MatGridList, MatGridTile } from '@angular/material/grid-list';
-import { MatButton, MatMiniFabButton } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
-import { MatDivider } from '@angular/material/divider';
-import { MatFormField } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
-import { MatAutocompleteTrigger, MatAutocomplete } from '@angular/material/autocomplete';
-import { MatOption } from '@angular/material/select';
+import { IconComponent } from '../../ui/icon';
+import { ListaComponent } from '../../ui/lista';
 import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-listagem-categorias',
   templateUrl: './listagem-categorias.component.html',
-  styleUrls: ['./listagem-categorias.component.css'],
   imports: [
-    MatProgressBar,
-    MatGridList,
-    MatGridTile,
-    MatButton,
+    IconComponent,
+    ListaComponent,
     RouterLink,
-    MatDivider,
-    ReactiveFormsModule,
-    MatFormField,
-    MatInput,
-    MatAutocompleteTrigger,
-    MatAutocomplete,
-    MatOption,
     MatTable,
-    MatSort,
     MatColumnDef,
     MatHeaderCellDef,
     MatHeaderCell,
-    MatSortHeader,
     MatCellDef,
     MatCell,
-    MatIcon,
-    MatMiniFabButton,
     MatHeaderRowDef,
     MatHeaderRow,
     MatRowDef,
     MatRow,
+    MatSort,
+    MatSortHeader,
     MatPaginator,
+    MatIcon,
   ],
 })
 export class ListagemCategoriasComponent implements OnInit {

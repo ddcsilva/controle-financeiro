@@ -4,50 +4,24 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CartoesService } from './../../../services/cartoes.service';
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { MatProgressBar } from '@angular/material/progress-bar';
-import {
-  MatCard,
-  MatCardHeader,
-  MatCardTitle,
-  MatCardContent,
-  MatCardActions,
-} from '@angular/material/card';
-import { MatDivider } from '@angular/material/divider';
-import { MatFormField, MatLabel, MatError } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
-import { NgxMaskDirective } from 'ngx-mask';
-import { MatButton } from '@angular/material/button';
 
+import { CampoComponent, EditorComponent } from 'src/app/components/ui/formulario';
+import { NgxMaskDirective } from 'ngx-mask';
+import { MatProgressBar } from '@angular/material/progress-bar';
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-atualizar-cartao',
-  templateUrl: './atualizar-cartao.component.html',
-  styleUrls: ['../listagem-cartoes/listagem-cartoes.component.css'],
-  imports: [
-    MatProgressBar,
-    MatCard,
-    MatCardHeader,
-    MatCardTitle,
-    ReactiveFormsModule,
-    MatDivider,
-    MatCardContent,
-    MatFormField,
-    MatLabel,
-    MatInput,
-    MatError,
-    NgxMaskDirective,
-    MatCardActions,
-    MatButton,
-  ],
+  templateUrl: '../editor.html',
+  imports: [ReactiveFormsModule, CampoComponent, EditorComponent, MatProgressBar, NgxMaskDirective],
 })
 export class AtualizarCartaoComponent implements OnInit {
+  readonly editando = true;
   private cartoesService = inject(CartoesService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private snackBar = inject(MatSnackBar);
 
   formulario: FormGroup;
-  numeroCartao: string;
   cartaoId: number;
   erros: string[];
 
@@ -56,7 +30,6 @@ export class AtualizarCartaoComponent implements OnInit {
     this.cartaoId = this.route.snapshot.params.id;
 
     this.cartoesService.PegarCartaoPeloId(this.cartaoId).subscribe((resultado) => {
-      this.numeroCartao = resultado.numero;
       this.formulario = new FormGroup({
         cartaoId: new FormControl(resultado.cartaoId),
         nome: new FormControl(resultado.nome, [
@@ -90,7 +63,8 @@ export class AtualizarCartaoComponent implements OnInit {
 
   EnviarFormulario(): void {
     this.erros = [];
-    const cartao = this.formulario.value;
+    const cartao = { ...this.formulario.value };
+    if (typeof cartao.limite === 'string') cartao.limite = cartao.limite.replace(',', '.');
 
     this.cartoesService.AtualizarCartao(this.cartaoId, cartao).subscribe({
       next: (resultado) => {

@@ -1,10 +1,229 @@
-:host { display: block; padding: 30px; }
-.divDashboard {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-  gap: 24px;
+:host {
+  display: block;
+  container-type: inline-size;
 }
-mat-card { flex-direction: row; align-items: center; gap: 20px; padding: 18px; }
-mat-icon { font-size: 46px; width: 46px; height: 46px; flex-shrink: 0; }
-.anos { display: flex; justify-content: flex-end; margin: 50px 0 10px; }
-.divGrafico { position: relative; height: clamp(320px, 50vh, 660px); }
+.summary,
+.overview {
+  display: grid;
+  gap: 20px;
+}
+.summary {
+  grid-template-columns: 1.12fr repeat(3, 1fr);
+  margin-bottom: 24px;
+}
+.metric {
+  padding: 23px;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.metric span {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.91rem;
+  color: #525b74;
+  font-weight: 620;
+}
+.metric .icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+}
+.metric strong {
+  letter-spacing: -0.045em;
+  font-size: clamp(1.25rem, 2.25cqw, 1.7rem);
+  line-height: 1.25;
+}
+.metric small {
+  font-size: 0.84rem;
+  color: var(--muted);
+  font-weight: 550;
+  letter-spacing: 0;
+}
+.balance {
+  background:
+    linear-gradient(112deg, #6547e3 5%, #6242e3b0 60%, #8261f250),
+    url('/assets/linhas.svg') center right / cover,
+    #6041cd;
+  color: white;
+  border-radius: 18px;
+}
+.balance span {
+  color: white;
+}
+.balance strong {
+  font-size: clamp(1.4rem, 2.55cqw, 1.95rem);
+  text-shadow: 0 1px 4px #3a2097;
+}
+a.metric:hover {
+  border-color: #bdb3fc;
+}
+.overview {
+  grid-template-columns: minmax(0, 1.85fr) minmax(335px, 1fr);
+}
+.chart,
+.recent {
+  padding: 24px;
+}
+.chart {
+  display: flex;
+  flex-direction: column;
+}
+.chart-title,
+.year {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.year {
+  border: 1px solid #dce0eb;
+  padding: 0 12px;
+  color: var(--muted);
+  border-radius: 10px;
+}
+.year:focus-within {
+  outline: 2px solid var(--primary);
+}
+.year mat-select {
+  font: 640 0.875rem/1.45 var(--face);
+  width: 62px;
+  padding-block: 10px;
+}
+.canvas canvas {
+  max-width: 100%;
+}
+.canvas {
+  margin-top: 12px;
+  position: relative;
+  min-height: 300px;
+  flex: 1;
+}
+.recent h2 {
+  margin: 8px 0 13px;
+}
+.movement {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ink);
+  padding: 14px 0;
+}
+.movement + .movement {
+  border-top: 1px solid var(--stroke);
+}
+.movement:hover {
+  color: var(--primary);
+}
+.movement .icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.info {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.info strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 650;
+  font-size: 0.84rem;
+}
+.info span {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+b {
+  font-size: 0.83rem;
+  font-weight: 700;
+  text-align: right;
+  margin-left: auto;
+  overflow-wrap: anywhere;
+  max-width: 49%;
+}
+@container (max-width:940px) {
+  .overview,
+  .summary {
+    gap: 14px;
+  }
+  .metric {
+    padding: 17px;
+  }
+  .chart,
+  .recent {
+    padding: 20px;
+  }
+  .overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .canvas {
+    min-height: 280px;
+  }
+}
+@container (max-width:800px) {
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 14px;
+  }
+}
+@container (max-width:540px) {
+  .overview-title {
+    flex-wrap: wrap;
+  }
+  .overview-title .btn {
+    width: 100%;
+  }
+  .summary {
+    gap: 10px;
+  }
+  .metric {
+    gap: 12px;
+    padding: 14px;
+  }
+  .metric span {
+    font-size: 0.8rem;
+    gap: 6px;
+    min-height: 30px;
+  }
+  .metric .icon-box {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+  }
+  .metric strong,
+  .balance strong {
+    font-size: clamp(1rem, 4.6cqw, 1.35rem);
+  }
+  .metric small {
+    font-size: 0.715rem;
+  }
+  .chart,
+  .recent {
+    padding: 16px;
+  }
+  .chart-title h2,
+  .recent h2 {
+    font-size: 1rem;
+  }
+  .canvas {
+    min-height: 240px;
+  }
+  .movement {
+    gap: 8px;
+  }
+  .year {
+    padding-inline: 9px;
+  }
+  .year app-icon {
+    display: none;
+  }
+}

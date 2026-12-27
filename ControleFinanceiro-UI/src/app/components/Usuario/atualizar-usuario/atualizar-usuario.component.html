@@ -1,170 +1,93 @@
-@if (!formulario) {
-  <div>
-    <mat-progress-bar mode="buffer"></mat-progress-bar>
-  </div>
-}
-
 @if (formulario) {
-  <div class="divFormulario">
-    <div class="divForm">
-      <h1>Atualização do usuário {{ emailUsuario }}</h1>
-      <mat-divider></mat-divider>
-      <div class="formulario">
-        <form [formGroup]="formulario" (ngSubmit)="EnviarFormulario()">
-          <div class="perfil">
-            <div class="coluna-foto">
-              <div>
-                <div class="divFoto">
-                  @if (urlFoto) {
-                    <img alt="Foto do perfil" [src]="urlFoto" width="350" height="300" />
-                  }
-                </div>
-                <div class="escolher-foto">
-                  <input
-                    hidden
-                    type="file"
-                    #fileInput
-                    name="foto"
-                    formControlName="foto"
-                    (change)="SelecionarFoto($event)"
-                  />
-                  <br /><br /><br /><br />
-                  <button
-                    type="button"
-                    mat-stroked-button
-                    color="primary"
-                    (click)="fileInput.click()"
-                  >
-                    Escolha sua foto
-                  </button>
-                </div>
-              </div>
-            </div>
-            <div>
-              @if (erros.length > 0) {
-                <div class="cardErros">
-                  <mat-card>
-                    <mat-card-header>
-                      <mat-card-title> Algo deu errado :( </mat-card-title>
-                    </mat-card-header>
-                    <mat-divider></mat-divider>
-                    <mat-card-content>
-                      <div class="divErros">
-                        @for (erro of erros; track $index) {
-                          <h4 class="textoErros">
-                            {{ erro }}
-                          </h4>
-                        }
-                      </div>
-                    </mat-card-content>
-                  </mat-card>
-                </div>
-              }
-              <div>
-                <mat-form-field>
-                  <mat-label>Nome de usuário</mat-label>
-                  <input
-                    type="text"
-                    formControlName="username"
-                    matInput
-                    placeholder="Digite o nome de usuário"
-                    required
-                    minlength="6"
-                    maxlength="50"
-                  />
-                  @if (propriedade.username.touched && propriedade.username.invalid) {
-                    <mat-error> <sup>*</sup> Digite o nome de usuário </mat-error>
-                  }
-                  @if (propriedade.username.errors?.minlength) {
-                    <mat-error> <sup>*</sup> Use mais caracteres </mat-error>
-                  }
-                  @if (propriedade.username.errors?.maxlength) {
-                    <mat-error> <sup>*</sup> Use menos caracteres </mat-error>
-                  }
-                </mat-form-field>
-              </div>
-              <div>
-                <mat-form-field>
-                  <mat-label>CPF</mat-label>
-                  <input
-                    type="text"
-                    formControlName="cpf"
-                    matInput
-                    placeholder="Digite o cpf"
-                    required
-                    mask="000.000.000-00"
-                  />
-                  @if (propriedade.cpf.touched && propriedade.cpf.invalid) {
-                    <mat-error> <sup>*</sup> Digite o cpf </mat-error>
-                  }
-                </mat-form-field>
-              </div>
-              <div>
-                <mat-form-field>
-                  <mat-label>Profissão</mat-label>
-                  <input
-                    type="text"
-                    formControlName="profissao"
-                    matInput
-                    placeholder="Digite a profissão"
-                    required
-                    minlength="1"
-                    maxlength="30"
-                  />
-                  @if (propriedade.profissao.touched && propriedade.profissao.invalid) {
-                    <mat-error> <sup>*</sup> Digite a profissão </mat-error>
-                  }
-                  @if (propriedade.profissao.errors?.minlength) {
-                    <mat-error> <sup>*</sup> Use mais caracteres </mat-error>
-                  }
-                  @if (propriedade.profissao.errors?.maxlength) {
-                    <mat-error> <sup>*</sup> Use menos caracteres </mat-error>
-                  }
-                </mat-form-field>
-              </div>
-              <div>
-                <mat-form-field>
-                  <mat-label>Email</mat-label>
-                  <input
-                    type="email"
-                    formControlName="email"
-                    matInput
-                    placeholder="Digite o email"
-                    required
-                    minlength="10"
-                    maxlength="50"
-                  />
-                  @if (propriedade.email.touched && propriedade.email.invalid) {
-                    <mat-error> <sup>*</sup> Digite o email </mat-error>
-                  }
-                  @if (propriedade.email.errors?.minlength) {
-                    <mat-error> <sup>*</sup> Use mais caracteres </mat-error>
-                  }
-                  @if (propriedade.email.errors?.maxlength) {
-                    <mat-error> <sup>*</sup> Use menos caracteres </mat-error>
-                  }
-                </mat-form-field>
-              </div>
-            </div>
-          </div>
-          <mat-divider></mat-divider>
-          <div class="botoes">
-            <div>
-              <button
-                type="submit"
-                mat-stroked-button
-                color="primary"
-                [disabled]="formulario.invalid"
-              >
-                Atualizar
-              </button>
-            </div>
-            <div>
-              <button type="button" mat-stroked-button (click)="Voltar()">Voltar</button>
-            </div>
-          </div>
-        </form>
+  <form [formGroup]="formulario" (ngSubmit)="EnviarFormulario()">
+    <app-editor
+      titulo="Meu perfil"
+      detalhe="Mantenha sua foto e seus dados pessoais atualizados."
+      secao="Informações pessoais"
+      icone="userRound"
+      [invalido]="formulario.invalid"
+      [erros]="erros"
+      (voltar)="Voltar()"
+    >
+      <div class="upload wide">
+        <div class="photo">
+          @if (urlFoto) {
+            <img [src]="urlFoto" alt="Foto do perfil" />
+          } @else {
+            <app-icon name="userRound" [size]="31" />
+          }
+        </div>
+        <div>
+          <input
+            type="file"
+            id="foto"
+            #fileInput
+            name="foto"
+            accept="image/*"
+            hidden
+            formControlName="foto"
+            (change)="SelecionarFoto($event)"
+            aria-label="Foto do perfil"
+          />
+          <button type="button" class="btn" (click)="fileInput.click()">
+            <app-icon name="camera" [size]="17" />
+            Trocar foto
+          </button>
+          <p>Até 2 MB.</p>
+        </div>
       </div>
-    </div>
-  </div>
+      <app-campo campo="username" rotulo="Nome de usuário" [controle]="propriedade.username">
+        <input
+          id="username"
+          formControlName="username"
+          type="text"
+          placeholder="Seu nome"
+          required
+          aria-describedby="username-erro"
+          autocomplete="username"
+          minlength="6"
+          maxlength="50"
+        />
+      </app-campo>
+      <app-campo campo="cpf" rotulo="CPF" [controle]="propriedade.cpf">
+        <input
+          id="cpf"
+          formControlName="cpf"
+          type="text"
+          placeholder="000.000.000-00"
+          required
+          aria-describedby="cpf-erro"
+          mask="000.000.000-00"
+          inputmode="numeric"
+        />
+      </app-campo>
+      <app-campo campo="profissao" rotulo="Profissão" [controle]="propriedade.profissao">
+        <input
+          id="profissao"
+          formControlName="profissao"
+          type="text"
+          placeholder="Sua profissão"
+          required
+          aria-describedby="profissao-erro"
+          maxlength="30"
+          autocomplete="organization-title"
+        />
+      </app-campo>
+      <app-campo campo="email" rotulo="E-mail" [controle]="propriedade.email">
+        <input
+          id="email"
+          formControlName="email"
+          type="email"
+          placeholder="seu@email.com"
+          required
+          aria-describedby="email-erro"
+          autocomplete="email"
+          maxlength="50"
+          minlength="10"
+        />
+      </app-campo>
+    </app-editor>
+  </form>
+} @else {
+  <mat-progress-bar mode="indeterminate" aria-label="Carregando formulário" />
 }

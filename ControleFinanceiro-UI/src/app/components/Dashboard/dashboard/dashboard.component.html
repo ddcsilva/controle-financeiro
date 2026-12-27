@@ -1,54 +1,73 @@
-<app-header></app-header>
-
 <mat-sidenav-container>
-  <mat-sidenav mode="side" opened>
-    <mat-list style="cursor: pointer">
-      <mat-list-item routerLink="/usuarios/atualizarusuario">
-        <mat-icon>admin_panel_settings</mat-icon> Minhas Informações
-      </mat-list-item>
-      <mat-divider></mat-divider>
-
-      <mat-list-item routerLink="/dashboard/index">
-        <mat-icon>insert_chart_outlined</mat-icon> Dashboard
-      </mat-list-item>
-      <mat-divider></mat-divider>
-
-      <mat-list-item routerLink="/cartoes/listagemcartoes">
-        <mat-icon>credit_card</mat-icon> Cartões
-      </mat-list-item>
-      <mat-divider></mat-divider>
-
-      <mat-list-item routerLink="/ganhos/listagemganhos">
-        <mat-icon>attach_money</mat-icon> Ganhos
-      </mat-list-item>
-      <mat-divider></mat-divider>
-
-      <mat-list-item routerLink="/despesas/listagemdespesas">
-        <mat-icon>store</mat-icon> Despesas
-      </mat-list-item>
-      <mat-divider></mat-divider>
-
-      @if (isAdministrador) {
-        <div>
-          <mat-list-item routerLink="/categorias/listagemcategorias">
-            <mat-icon>reorder</mat-icon> Categorias
-          </mat-list-item>
-          <mat-divider></mat-divider>
-        </div>
-      }
-
-      @if (isAdministrador) {
-        <div>
-          <mat-list-item routerLink="/funcoes/listagemfuncoes">
-            <mat-icon>supervised_user_circle</mat-icon> Funções
-          </mat-list-item>
-          <mat-divider></mat-divider>
-        </div>
-      }
-    </mat-list>
+  <mat-sidenav
+    role="complementary"
+    id="menu-principal"
+    [mode]="compacto() ? 'over' : 'side'"
+    [opened]="compacto() ? aberto() : !recolhido()"
+    (closedStart)="aberto.set(false)"
+    [disableClose]="!compacto()"
+    [autoFocus]="compacto()"
+    aria-label="Menu principal"
+  >
+    <div class="side">
+      <div class="side-top">
+        <a class="brand" routerLink="/dashboard/index" (click)="aberto.set(false)">
+          <img alt="" src="assets/marca.svg" />
+          <div>
+            Controle
+            <span>Financeiro</span>
+          </div>
+        </a>
+        @if (compacto()) {
+          <button
+            class="square ghost"
+            type="button"
+            aria-label="Fechar menu"
+            (click)="aberto.set(false)"
+          >
+            <app-icon name="x" />
+          </button>
+        }
+      </div>
+      <nav aria-label="Navegação principal">
+        @for (grupo of grupos; track grupo.nome) {
+          <section>
+            <h2>{{ grupo.nome }}</h2>
+            @for (item of grupo.itens; track item.url) {
+              <a
+                [routerLink]="'/' + item.url"
+                (click)="aberto.set(false)"
+                [attr.aria-current]="pagina().nome === item.nome ? 'page' : null"
+              >
+                <app-icon [name]="item.icon" [size]="21" />
+                {{ item.nome }}
+              </a>
+            }
+          </section>
+        }
+      </nav>
+      <div class="ornament" aria-hidden="true"></div>
+      <button type="button" class="sign-out" (click)="topo.EfetuarLogout()">
+        <app-icon name="logOut" />
+        Sair da conta
+      </button>
+    </div>
   </mat-sidenav>
-
-  <mat-sidenav-content>
-    <router-outlet></router-outlet>
+  <mat-sidenav-content #conteudo>
+    <nav aria-label="Atalhos">
+      <a class="skip" href="#conteudo" (click)="$event.preventDefault(); principal.focus()">
+        Pular para o conteúdo
+      </a>
+    </nav>
+    <app-header
+      #topo
+      [compacto]="compacto()"
+      [expandido]="compacto() ? aberto() : !recolhido()"
+      [pagina]="pagina()"
+      (menuClick)="alternar()"
+    />
+    <main id="conteudo" #principal tabindex="-1">
+      <router-outlet (activate)="conteudo.scrollTo({ top: 0 }); aberto.set(false)" />
+    </main>
   </mat-sidenav-content>
 </mat-sidenav-container>

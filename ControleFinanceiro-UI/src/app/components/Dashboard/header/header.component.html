@@ -1,13 +1,56 @@
-<mat-toolbar color="primary">
-  <span>Controle Financeiro</span>
-  <span class="spacer"></span>
-
-  @if (emailUsuarioLogado) {
-    <div class="conta">
-      <div>Olá, {{ emailUsuarioLogado }}</div>
-      <div>
-        <button type="button" mat-raised-button (click)="EfetuarLogout()">Logout</button>
-      </div>
+<header>
+  <button
+    type="button"
+    class="square ghost nav-toggle"
+    [attr.aria-expanded]="expandido()"
+    aria-controls="menu-principal"
+    [attr.aria-label]="expandido() ? 'Recolher menu' : 'Abrir menu'"
+    (click)="menuClick.emit()"
+  >
+    <app-icon [name]="compacto() ? 'menu' : 'panelLeft'" [size]="21" />
+  </button>
+  @if (compacto()) {
+    <a class="brand" routerLink="/dashboard/index">
+      <img src="assets/marca.svg" alt="" />
+      Controle Financeiro
+    </a>
+  } @else {
+    <div class="crumbs">
+      {{ pagina().grupo }}
+      <app-icon name="chevronRight" [size]="16" />
+      <strong>{{ pagina().nome }}</strong>
+    </div>
+    <div class="today">
+      <app-icon name="calendarDays" [size]="17" />
+      {{ data }}
     </div>
   }
-</mat-toolbar>
+  <button
+    class="profile"
+    type="button"
+    [matMenuTriggerFor]="conta"
+    [attr.aria-label]="compacto() ? 'Opções da conta' : null"
+  >
+    <span class="avatar">{{ email.charAt(0).toUpperCase() }}</span>
+    <span class="user">
+      <strong>{{ email }}</strong>
+      {{ funcao }}
+    </span>
+    <app-icon name="chevronDown" [size]="17" />
+  </button>
+  <mat-menu #conta="matMenu" class="app-menu" xPosition="before">
+    <div class="info">{{ email }}</div>
+    <a mat-menu-item routerLink="/usuarios/atualizarusuario">
+      <span class="menu-option">
+        <app-icon name="userRound" />
+        Meu perfil
+      </span>
+    </a>
+    <button mat-menu-item type="button" (click)="EfetuarLogout()">
+      <span class="menu-option">
+        <app-icon name="logOut" />
+        Sair da conta
+      </span>
+    </button>
+  </mat-menu>
+</header>

@@ -1,7 +1,7 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl } from '@angular/forms';
-import { MatButton } from '@angular/material/button';
+import { IconComponent } from './ui/icon';
 import {
   MAT_DIALOG_DATA,
   MatDialog,
@@ -19,13 +19,15 @@ import { Mensagem } from '../models/Respostas';
 
 @Component({
   selector: 'app-confirmar-exclusao',
-  imports: [MatDialogTitle, MatDialogContent, MatDialogActions, MatButton, MatDialogClose],
+  imports: [MatDialogTitle, MatDialogContent, MatDialogActions, IconComponent, MatDialogClose],
   template: `
-    <h1 mat-dialog-title>Confirmação de exclusão</h1>
+    <h2 mat-dialog-title>Excluir registro?</h2>
     <div mat-dialog-content>Prosseguir com a exclusão {{ item }}?</div>
     <mat-dialog-actions align="end">
-      <button mat-button mat-dialog-close>Não</button>
-      <button mat-button [mat-dialog-close]="true">Sim</button>
+      <button class="btn" mat-dialog-close>Cancelar</button>
+      <button class="btn danger" [mat-dialog-close]="true">
+        <app-icon name="trash" [size]="17" />Excluir
+      </button>
     </mat-dialog-actions>
   `,
 })
@@ -43,6 +45,7 @@ export class Tabela<T> {
   readonly busca = new FormControl('', { nonNullable: true });
   readonly opcoes = signal<string[]>([]);
   readonly carregando = signal(true);
+  readonly erro = signal(false);
 
   constructor(private readonly campo: (item: T) => string) {
     this.fonte.filterPredicate = (item, filtro) => campo(item).toLowerCase().includes(filtro);
@@ -62,6 +65,7 @@ export class Tabela<T> {
         this.carregando.set(false);
       },
       error: () => {
+        this.erro.set(true);
         this.carregando.set(false);
         this.aviso.open('Não foi possível carregar os registros.', 'Fechar');
       },
@@ -75,7 +79,11 @@ export class Tabela<T> {
 
   excluir(item: T, descricao: string, pedido: Observable<Mensagem>): void {
     this.dialog
-      .open(ConfirmarExclusaoComponent, { data: descricao })
+      .open(ConfirmarExclusaoComponent, {
+        data: descricao,
+        width: '410px',
+        maxWidth: 'calc(100vw - 30px)',
+      })
       .afterClosed()
       .pipe(
         filter((confirmado) => confirmado === true),

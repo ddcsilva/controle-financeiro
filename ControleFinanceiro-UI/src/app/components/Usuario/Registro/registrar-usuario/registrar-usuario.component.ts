@@ -5,35 +5,27 @@ import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angula
 import { Router, RouterLink } from '@angular/router';
 import { UsuariosService } from './../../../../services/usuarios.service';
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { MatDivider } from '@angular/material/divider';
-import { MatButton } from '@angular/material/button';
-import { MatCard, MatCardHeader, MatCardTitle, MatCardContent } from '@angular/material/card';
-import { MatFormField, MatLabel, MatError } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
-import { NgxMaskDirective } from 'ngx-mask';
 
+import { CampoComponent, ErrosComponent } from 'src/app/components/ui/formulario';
+import { NgxMaskDirective } from 'ngx-mask';
+import { IconComponent } from 'src/app/components/ui/icon';
+import { AcessoComponent } from 'src/app/components/ui/acesso';
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-registrar-usuario',
   templateUrl: './registrar-usuario.component.html',
-  styleUrls: ['./registrar-usuario.component.css'],
   imports: [
-    MatDivider,
     ReactiveFormsModule,
-    MatButton,
-    MatCard,
-    MatCardHeader,
-    MatCardTitle,
-    MatCardContent,
-    MatFormField,
-    MatLabel,
-    MatInput,
-    MatError,
-    NgxMaskDirective,
+    CampoComponent,
+    ErrosComponent,
+    IconComponent,
+    AcessoComponent,
     RouterLink,
+    NgxMaskDirective,
   ],
 })
 export class RegistrarUsuarioComponent implements OnInit {
+  mostrarSenha = false;
   private usuariosService = inject(UsuariosService);
   private router = inject(Router);
 
@@ -86,7 +78,7 @@ export class RegistrarUsuarioComponent implements OnInit {
     const arquivo = input.files?.[0];
     if (!arquivo) return;
     if (arquivo.size > 2 * 1024 * 1024) {
-      this.erros.push('Escolha uma foto de até 2 MB.');
+      this.erros = ['Escolha uma foto de até 2 MB.'];
       return;
     }
 

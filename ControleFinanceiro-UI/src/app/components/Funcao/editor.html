@@ -1,0 +1,43 @@
+@if (formulario) {
+  <form [formGroup]="formulario" (ngSubmit)="EnviarFormulario()">
+    <app-editor
+      [titulo]="editando ? 'Editar função' : 'Nova função'"
+      detalhe="Defina o nome e a descrição da função de acesso."
+      secao="Dados da função"
+      icone="shieldCheck"
+      [invalido]="formulario.invalid"
+      [erros]="erros"
+      (voltar)="VoltarListagem()"
+    >
+      <app-campo class="wide" campo="name" rotulo="Nome da função" [controle]="propriedade.name">
+        <input
+          id="name"
+          formControlName="name"
+          type="text"
+          placeholder="Ex. Consultor"
+          required
+          aria-describedby="name-erro"
+          maxlength="50"
+        />
+      </app-campo>
+      <app-campo
+        class="wide"
+        campo="descricao"
+        rotulo="Descrição"
+        [controle]="propriedade.descricao"
+      >
+        <input
+          id="descricao"
+          formControlName="descricao"
+          type="text"
+          placeholder="Descreva a função"
+          required
+          aria-describedby="descricao-erro"
+          maxlength="50"
+        />
+      </app-campo>
+    </app-editor>
+  </form>
+} @else {
+  <mat-progress-bar mode="indeterminate" aria-label="Carregando formulário" />
+}

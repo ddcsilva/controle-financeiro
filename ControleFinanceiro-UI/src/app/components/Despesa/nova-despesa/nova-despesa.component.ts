@@ -10,44 +10,25 @@ import { Mes } from './../../../models/Mes';
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { Cartao } from 'src/app/models/Cartao';
 import { Categoria } from 'src/app/models/Categoria';
-import { MatProgressBar } from '@angular/material/progress-bar';
-import {
-  MatCard,
-  MatCardHeader,
-  MatCardTitle,
-  MatCardContent,
-  MatCardActions,
-} from '@angular/material/card';
-import { MatDivider } from '@angular/material/divider';
-import { MatFormField, MatLabel, MatError } from '@angular/material/form-field';
-import { MatSelect, MatOption } from '@angular/material/select';
-import { MatInput } from '@angular/material/input';
-import { MatButton } from '@angular/material/button';
 
+import { CampoComponent, EditorComponent } from 'src/app/components/ui/formulario';
+import { MatSelect, MatOption } from '@angular/material/select';
+import { MatProgressBar } from '@angular/material/progress-bar';
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-nova-despesa',
-  templateUrl: './nova-despesa.component.html',
-  styleUrls: ['../listagem-despesas/listagem-despesas.component.css'],
+  templateUrl: '../editor.html',
   imports: [
-    MatProgressBar,
-    MatCard,
-    MatCardHeader,
-    MatCardTitle,
     ReactiveFormsModule,
-    MatDivider,
-    MatCardContent,
-    MatFormField,
-    MatLabel,
+    CampoComponent,
+    EditorComponent,
+    MatProgressBar,
     MatSelect,
     MatOption,
-    MatError,
-    MatInput,
-    MatCardActions,
-    MatButton,
   ],
 })
 export class NovaDespesaComponent implements OnInit {
+  readonly editando = false;
   private router = inject(Router);
   private snackBar = inject(MatSnackBar);
   private despesasService = inject(DespesasService);
@@ -103,7 +84,8 @@ export class NovaDespesaComponent implements OnInit {
 
   EnviarFormulario(): void {
     this.erros = [];
-    const despesa = this.formulario.value;
+    const despesa = { ...this.formulario.value };
+    if (typeof despesa.valor === 'string') despesa.valor = despesa.valor.replace(',', '.');
 
     this.despesasService.NovaDespesa(despesa).subscribe({
       next: (resultado) => {

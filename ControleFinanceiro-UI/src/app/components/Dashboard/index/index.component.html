@@ -1,45 +1,134 @@
-@if (resumo$ | async; as resumo) {
-  <div class="divDashboard">
-    <mat-card>
-      <mat-icon>credit_card</mat-icon>
-      <span
-        >{{ resumo.qtdCartoes }}
-        {{ resumo.qtdCartoes === 1 ? 'cartão cadastrado' : 'cartões cadastrados' }}</span
-      >
-    </mat-card>
-    <mat-card>
-      <mat-icon>trending_up</mat-icon>
-      <span>Ganhos de R$ {{ resumo.ganhoTotal }}</span>
-    </mat-card>
-    <mat-card>
-      <mat-icon>trending_down</mat-icon>
-      <span>Despesas de R$ {{ resumo.despesaTotal }}</span>
-    </mat-card>
-    <mat-card>
-      <mat-icon>account_balance</mat-icon>
-      <span>Saldo de R$ {{ resumo.saldo }}</span>
-    </mat-card>
+<div class="page-title overview-title">
+  <div>
+    <h1>Visão geral</h1>
+    <p>Confira o resumo das suas finanças.</p>
   </div>
-}
-<div class="anos">
-  <mat-form-field appearance="outline">
-    <mat-label>Selecione o ano</mat-label>
-    <mat-select [formControl]="ano">
-      @for (opcao of anos; track opcao) {
-        <mat-option [value]="opcao">{{ opcao }}</mat-option>
-      }
-    </mat-select>
-  </mat-form-field>
+  <button class="btn primary" type="button" [matMenuTriggerFor]="novo">
+    <app-icon name="plus" />
+    Novo lançamento
+  </button>
+  <mat-menu class="app-menu" #novo="matMenu" xPosition="before">
+    <a mat-menu-item routerLink="/ganhos/novoganho">
+      <span class="menu-option">
+        <app-icon class="income" name="trendingUp" />
+        Novo ganho
+      </span>
+    </a>
+    <a mat-menu-item routerLink="/despesas/novadespesa">
+      <span class="menu-option">
+        <app-icon class="expense" name="trendingDown" />
+        Nova despesa
+      </span>
+    </a>
+  </mat-menu>
 </div>
-@if (grafico$ | async; as grafico) {
-  <div class="divGrafico">
-    <canvas
-      baseChart
-      type="line"
-      [data]="grafico"
-      [options]="opcoes"
-      role="img"
-      [attr.aria-label]="'Ganhos e despesas mensais de ' + ano.value"
-    ></canvas>
-  </div>
+@if (resumo$ | async; as resumo) {
+  <section class="summary" aria-label="Totais de todo o período">
+    <div class="metric balance">
+      <span>
+        <app-icon name="wallet" [size]="23" />
+        Saldo total
+      </span>
+      <strong class="numeric">{{ resumo.saldo | brl }}</strong>
+    </div>
+    <a class="metric surface" routerLink="/ganhos/listagemganhos">
+      <span>
+        <i class="icon-box income"><app-icon name="trendingUp" /></i>
+        Ganhos
+      </span>
+      <strong class="numeric">{{ resumo.ganhoTotal | brl }}</strong>
+    </a>
+    <a class="metric surface" routerLink="/despesas/listagemdespesas">
+      <span>
+        <i class="icon-box expense"><app-icon name="trendingDown" /></i>
+        Despesas
+      </span>
+      <strong class="numeric">{{ resumo.despesaTotal | brl }}</strong>
+    </a>
+    <a class="metric surface" routerLink="/cartoes/listagemcartoes">
+      <span>
+        <i class="icon-box blue"><app-icon name="creditCard" /></i>
+        Cartões
+      </span>
+      <strong class="numeric">
+        {{ resumo.qtdCartoes }}&nbsp;
+        <small>{{ resumo.qtdCartoes === 1 ? 'cadastrado' : 'cadastrados' }}</small>
+      </strong>
+    </a>
+  </section>
 }
+<div class="overview">
+  <section class="chart surface" aria-label="Histórico por ano">
+    <div class="chart-title">
+      <h2>Fluxo financeiro</h2>
+      <div class="year">
+        <app-icon name="calendarDays" [size]="17" />
+        <mat-select [formControl]="ano" aria-label="Ano do gráfico">
+          @for (opcao of anos; track opcao) {
+            <mat-option [value]="opcao">{{ opcao }}</mat-option>
+          }
+        </mat-select>
+      </div>
+    </div>
+    @if (grafico$ | async; as grafico) {
+      <div class="canvas">
+        <canvas
+          baseChart
+          type="line"
+          [data]="grafico"
+          [options]="opcoes"
+          role="img"
+          [attr.aria-label]="'Ganhos e despesas mensais de ' + ano.value"
+        ></canvas>
+      </div>
+      <table class="sr-only">
+        <caption>
+          Valores de
+          {{ ano.value }}
+        </caption>
+        <thead>
+          <tr>
+            <th>Mês</th>
+            <th>Ganhos</th>
+            <th>Despesas</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (mes of grafico.labels; track $index) {
+            <tr>
+              <th scope="row">{{ mes }}</th>
+              <td>{{ grafico.datasets[0].data[$index] }}</td>
+              <td>{{ grafico.datasets[1].data[$index] }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+  <section class="surface recent">
+    <h2>Últimas movimentações</h2>
+    @if (recentes$ | async; as recentes) {
+      @for (item of recentes; track $index) {
+        <a class="movement" [routerLink]="item.rota">
+          <span class="icon-box" [class.income]="item.entrada" [class.expense]="!item.entrada">
+            <app-icon [name]="item.entrada ? 'arrowDownLeft' : 'arrowUpRight'" [size]="19" />
+          </span>
+          <span class="info">
+            <strong>{{ item.descricao }}</strong>
+            <span>{{ item.data.toLocaleDateString('pt-BR') }}</span>
+          </span>
+          <b class="numeric" [class.income]="item.entrada" [class.expense]="!item.entrada">
+            {{ item.entrada ? '+' : '−' }} {{ item.valor | brl }}
+          </b>
+        </a>
+      } @empty {
+        <div class="empty">
+          <app-icon name="receiptText" [size]="32" />
+          <p>Seus ganhos e despesas aparecerão aqui.</p>
+        </div>
+      }
+    } @else {
+      <p class="empty">Sem movimentações disponíveis.</p>
+    }
+  </section>
+</div>

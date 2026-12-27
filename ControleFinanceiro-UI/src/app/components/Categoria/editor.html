@@ -1,0 +1,56 @@
+@if (formulario) {
+  <form [formGroup]="formulario" (ngSubmit)="EnviarFormulario()">
+    <app-editor
+      [titulo]="editando ? 'Editar categoria' : 'Nova categoria'"
+      detalhe="Escolha um nome, um tipo e um ícone para a categoria."
+      secao="Dados da categoria"
+      icone="shapes"
+      [invalido]="formulario.invalid"
+      [erros]="erros"
+      (voltar)="VoltarListagem()"
+    >
+      <app-campo class="wide" campo="nome" rotulo="Nome da categoria" [controle]="propriedade.nome">
+        <input
+          id="nome"
+          formControlName="nome"
+          type="text"
+          placeholder="Ex. Alimentação"
+          required
+          aria-describedby="nome-erro"
+          maxlength="50"
+        />
+      </app-campo>
+      <app-campo campo="tipoId" rotulo="Tipo" [controle]="propriedade.tipoId">
+        <mat-select
+          id="tipoId"
+          formControlName="tipoId"
+          aria-labelledby="tipoId-label"
+          placeholder="Selecione"
+          required
+        >
+          @for (tipo of tipos; track tipo.tipoId) {
+            <mat-option [value]="tipo.tipoId">{{ tipo.nome }}</mat-option>
+          }
+        </mat-select>
+      </app-campo>
+      <app-campo campo="icone" rotulo="Ícone do Material" [controle]="propriedade.icone">
+        <input
+          id="icone"
+          formControlName="icone"
+          type="text"
+          placeholder="Ex. shopping_cart"
+          required
+          aria-describedby="icone-erro"
+          maxlength="15"
+        />
+        <mat-icon>{{ propriedade.icone.value || 'category' }}</mat-icon>
+      </app-campo>
+      <p class="hint wide">
+        Use o nome de um ícone do Material, como <b>work</b>, <b>home</b> ou
+        <b>shopping_cart</b>. A prévia aparece ao lado do nome.
+      </p>
+    </app-editor>
+  </form>
+} @else {
+  <mat-progress-bar mode="indeterminate" aria-label="Carregando formulário" />
+}

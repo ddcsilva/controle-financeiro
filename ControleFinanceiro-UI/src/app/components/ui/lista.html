@@ -1,0 +1,106 @@
+@let dados = tabela();
+@let sort = dados.fonte.sort;
+<div class="page-title list-title">
+  <div>
+    <h1>{{ titulo() }}</h1>
+    <p>{{ detalhe() }}</p>
+  </div>
+  <a class="btn primary" [routerLink]="rota()">
+    <app-icon name="plus" />
+    {{ criar() }}
+  </a>
+</div>
+<section class="surface list" [class.grid-view]="grade()" [attr.aria-label]="titulo()">
+  <div class="tools">
+    <div class="search">
+      <app-icon name="search" [size]="19" />
+      <input
+        #campo
+        type="text"
+        [attr.aria-label]="pesquisa()"
+        [placeholder]="pesquisa()"
+        [formControl]="dados.busca"
+        [matAutocomplete]="auto"
+        autocomplete="off"
+      />
+      @if (dados.busca.value) {
+        <button
+          class="square ghost"
+          type="button"
+          aria-label="Limpar busca"
+          (click)="dados.busca.reset(); campo.focus()"
+        >
+          <app-icon name="x" [size]="17" />
+        </button>
+      }
+      <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
+        @for (opcao of dados.opcoes(); track opcao) {
+          <mat-option [value]="opcao">{{ opcao }}</mat-option>
+        }
+      </mat-autocomplete>
+    </div>
+    <button
+      type="button"
+      class="btn order"
+      [matMenuTriggerFor]="ordem"
+      aria-label="Ordenar registros"
+    >
+      <app-icon name="arrowUpDown" [size]="17" />
+      <span>Ordenar</span>
+    </button>
+    <mat-menu #ordem="matMenu" xPosition="before" class="app-menu">
+      @for (coluna of sort?.sortables?.keys(); track coluna) {
+        <button mat-menu-item type="button" (click)="ordenar(coluna)">
+          <span class="menu-option">
+            {{ nomes[coluna] }}
+            @if (sort?.active === coluna && sort?.direction) {
+              <app-icon [name]="sort?.direction === 'asc' ? 'arrowUp' : 'arrowDown'" [size]="16" />
+            }
+          </span>
+        </button>
+      }
+    </mat-menu>
+    <div class="view-mode" role="group" aria-label="Exibição">
+      <button
+        type="button"
+        title="Lista"
+        aria-label="Ver em lista"
+        [attr.aria-pressed]="!grade()"
+        (click)="grade.set(false)"
+      >
+        <app-icon name="list" [size]="19" />
+      </button>
+      <button
+        type="button"
+        title="Grade"
+        aria-label="Ver em grade"
+        [attr.aria-pressed]="grade()"
+        (click)="grade.set(true)"
+      >
+        <app-icon name="layoutGrid" [size]="18" />
+      </button>
+    </div>
+  </div>
+  @if (dados.carregando()) {
+    <mat-progress-bar mode="indeterminate" aria-label="Carregando registros" />
+  }
+  <ng-content select="table" />
+  @if (!dados.carregando() && !dados.opcoes().length) {
+    <div class="empty" role="status">
+      <app-icon [name]="dados.busca.value ? 'search' : 'inbox'" [size]="34" />
+      <h2>
+        {{
+          dados.erro()
+            ? 'Não foi possível carregar os registros'
+            : dados.busca.value
+              ? 'Nenhum resultado'
+              : 'Nenhum registro cadastrado'
+        }}
+      </h2>
+      @if (dados.busca.value) {
+        <button type="button" (click)="dados.busca.reset()">Limpar busca</button>
+      }
+    </div>
+  }
+  <ng-content select="mat-paginator" />
+</section>

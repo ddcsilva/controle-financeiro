@@ -1,9 +1,7 @@
 import { Tabela } from '../../tabela';
 import { Funcao } from '../../../models/Funcao';
-import { ReactiveFormsModule } from '@angular/forms';
 import { FuncoesService } from './../../../services/funcoes.service';
-import { MatSort, MatSortHeader } from '@angular/material/sort';
-import { MatPaginator } from '@angular/material/paginator';
+import { Component, OnInit, inject, ViewChild } from '@angular/core';
 import {
   MatTable,
   MatColumnDef,
@@ -16,49 +14,31 @@ import {
   MatRowDef,
   MatRow,
 } from '@angular/material/table';
-import { Component, OnInit, ViewChild, inject } from '@angular/core';
-import { MatProgressBar } from '@angular/material/progress-bar';
-import { MatGridList, MatGridTile } from '@angular/material/grid-list';
-import { MatButton, MatMiniFabButton } from '@angular/material/button';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort, MatSortHeader } from '@angular/material/sort';
 import { RouterLink } from '@angular/router';
-import { MatDivider } from '@angular/material/divider';
-import { MatFormField } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
-import { MatAutocompleteTrigger, MatAutocomplete } from '@angular/material/autocomplete';
-import { MatOption } from '@angular/material/select';
-import { MatIcon } from '@angular/material/icon';
+import { IconComponent } from '../../ui/icon';
+import { ListaComponent } from '../../ui/lista';
 
 @Component({
   selector: 'app-listagem-funcoes',
   templateUrl: './listagem-funcoes.component.html',
-  styleUrls: ['./listagem-funcoes.component.css'],
   imports: [
-    MatProgressBar,
-    MatGridList,
-    MatGridTile,
-    MatButton,
+    IconComponent,
+    ListaComponent,
     RouterLink,
-    MatDivider,
-    ReactiveFormsModule,
-    MatFormField,
-    MatInput,
-    MatAutocompleteTrigger,
-    MatAutocomplete,
-    MatOption,
     MatTable,
-    MatSort,
     MatColumnDef,
     MatHeaderCellDef,
     MatHeaderCell,
-    MatSortHeader,
     MatCellDef,
     MatCell,
-    MatMiniFabButton,
-    MatIcon,
     MatHeaderRowDef,
     MatHeaderRow,
     MatRowDef,
     MatRow,
+    MatSort,
+    MatSortHeader,
     MatPaginator,
   ],
 })

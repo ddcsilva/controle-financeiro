@@ -1,3 +1,5 @@
+import { MatPaginatorIntl } from '@angular/material/paginator';
+import { paginacao } from './app/components/ui/lista';
 import { provideZoneChangeDetection } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideHttpClient, withInterceptorsFromDi, HTTP_INTERCEPTORS } from '@angular/common/http';
@@ -11,6 +13,7 @@ import {
   CategoryScale,
   LinearScale,
   Legend,
+  Filler,
   Tooltip,
 } from 'chart.js';
 import { SessaoInterceptor } from './app/services/sessao.interceptor';
@@ -20,6 +23,7 @@ import { AppComponent } from './app/app.component';
 bootstrapApplication(AppComponent, {
   providers: [
     provideZoneChangeDetection(),
+    { provide: MatPaginatorIntl, useFactory: paginacao },
     provideRouter(routes),
     provideHttpClient(withInterceptorsFromDi()),
     { provide: HTTP_INTERCEPTORS, useClass: SessaoInterceptor, multi: true },
@@ -32,6 +36,7 @@ bootstrapApplication(AppComponent, {
         CategoryScale,
         LinearScale,
         Legend,
+        Filler,
         Tooltip,
       ],
     }),

@@ -6,51 +6,33 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { Tipo } from './../../../models/Tipo';
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatProgressBar } from '@angular/material/progress-bar';
-import {
-  MatCard,
-  MatCardHeader,
-  MatCardTitle,
-  MatCardContent,
-  MatCardActions,
-} from '@angular/material/card';
-import { MatDivider } from '@angular/material/divider';
-import { MatFormField, MatLabel, MatError } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
-import { MatSelect, MatOption } from '@angular/material/select';
-import { MatButton } from '@angular/material/button';
 
+import { CampoComponent, EditorComponent } from 'src/app/components/ui/formulario';
+import { MatSelect, MatOption } from '@angular/material/select';
+import { MatProgressBar } from '@angular/material/progress-bar';
+import { MatIcon } from '@angular/material/icon';
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-atualizar-categoria',
-  templateUrl: './atualizar-categoria.component.html',
-  styleUrls: ['../listagem-categorias/listagem-categorias.component.css'],
+  templateUrl: '../editor.html',
   imports: [
-    MatProgressBar,
-    MatCard,
-    MatCardHeader,
-    MatCardTitle,
     ReactiveFormsModule,
-    MatDivider,
-    MatCardContent,
-    MatFormField,
-    MatLabel,
-    MatInput,
-    MatError,
+    CampoComponent,
+    EditorComponent,
+    MatProgressBar,
     MatSelect,
     MatOption,
-    MatCardActions,
-    MatButton,
+    MatIcon,
   ],
 })
 export class AtualizarCategoriaComponent implements OnInit {
+  readonly editando = true;
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private tiposService = inject(TiposService);
   private categoriasService = inject(CategoriasService);
   private snackBar = inject(MatSnackBar);
 
-  nomeCategoria: string;
   categoriaId: number;
   tipos: Tipo[];
   formulario: FormGroup;
@@ -64,7 +46,6 @@ export class AtualizarCategoriaComponent implements OnInit {
     });
 
     this.categoriasService.PegarCategoriaPeloId(this.categoriaId).subscribe((resultado) => {
-      this.nomeCategoria = resultado.nome;
       this.formulario = new FormGroup({
         categoriaId: new FormControl(resultado.categoriaId),
         nome: new FormControl(resultado.nome, [

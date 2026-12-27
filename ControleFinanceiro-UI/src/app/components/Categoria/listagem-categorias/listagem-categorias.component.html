@@ -1,77 +1,69 @@
-@if (tabela.carregando()) {
-  <div>
-    <mat-progress-bar mode="buffer"></mat-progress-bar>
-  </div>
-}
-
-<div class="dadosCategorias">
-  <div class="cabecalho">
-    <mat-grid-list cols="2" rowHeight="50px">
-      <mat-grid-tile>
-        <h2 class="titulo">Categorias cadastradas</h2>
-      </mat-grid-tile>
-      <mat-grid-tile>
-        <button mat-stroked-button color="primary" routerLink="/categorias/novacategoria">
-          Nova categoria
-        </button>
-      </mat-grid-tile>
-    </mat-grid-list>
-  </div>
-
-  <mat-divider></mat-divider>
-
-  <div class="divAutoComplete">
-    <form>
-      <mat-form-field class="autoCompleteInput">
-        <input
-          type="text"
-          placeholder="Digite o que você procura"
-          matInput
-          [formControl]="tabela.busca"
-          [matAutocomplete]="auto"
-        />
-        <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
-          @for (nome of tabela.opcoes(); track nome) {
-            <mat-option [value]="nome">{{ nome }}</mat-option>
-          }
-        </mat-autocomplete>
-      </mat-form-field>
-    </form>
-  </div>
-
-  <table mat-table matSort [dataSource]="tabela.fonte" class="mat-elevation-z8 tabela">
+<app-lista
+  [tabela]="tabela"
+  titulo="Categorias"
+  detalhe="Organize os ganhos e as despesas por categoria."
+  criar="Nova categoria"
+  rota="/categorias/novacategoria"
+  pesquisa="Buscar categoria"
+>
+  <table mat-table matSort [dataSource]="tabela.fonte" aria-label="Categorias">
     <ng-container matColumnDef="nome">
       <th mat-header-cell *matHeaderCellDef mat-sort-header>Nome</th>
-      <td mat-cell *matCellDef="let categoria">{{ categoria.nome }}</td>
+      <td mat-cell *matCellDef="let item" data-label="Nome">
+        <span class="identity">
+          <span
+            class="icon-box"
+            [class.expense]="item.tipoId === 1"
+            [class.income]="item.tipoId === 2"
+          >
+            <mat-icon>{{ item.icone }}</mat-icon>
+          </span>
+          <strong>{{ item.nome }}</strong>
+        </span>
+      </td>
     </ng-container>
     <ng-container matColumnDef="icone">
       <th mat-header-cell *matHeaderCellDef mat-sort-header>Ícone</th>
-      <td mat-cell *matCellDef="let categoria">
-        <mat-icon> {{ categoria.icone }}</mat-icon>
-      </td>
+      <td mat-cell *matCellDef="let item" data-label="Ícone">{{ item.icone }}</td>
     </ng-container>
     <ng-container matColumnDef="tipo">
       <th mat-header-cell *matHeaderCellDef mat-sort-header>Tipo</th>
-      <td mat-cell *matCellDef="let categoria">{{ categoria.tipo.nome }}</td>
+      <td mat-cell *matCellDef="let item" data-label="Tipo">
+        <span class="pill" [class.expense]="item.tipoId === 1" [class.income]="item.tipoId === 2">
+          {{ item.tipo.nome }}
+        </span>
+      </td>
     </ng-container>
     <ng-container matColumnDef="acoes">
       <th mat-header-cell *matHeaderCellDef>Ações</th>
-      <td mat-cell *matCellDef="let categoria">
-        <button
-          mat-mini-fab
-          color="primary"
-          [routerLink]="['/categorias/atualizarcategoria', categoria.categoriaId]"
-        >
-          <mat-icon>edit</mat-icon>
-        </button>
-        <button mat-mini-fab color="warn" (click)="AbrirDialog(categoria)">
-          <mat-icon>delete_forever</mat-icon>
-        </button>
+      <td mat-cell *matCellDef="let item">
+        <div class="actions">
+          <a
+            class="square edit"
+            [routerLink]="['/categorias/atualizarcategoria', item.categoriaId]"
+            [attr.aria-label]="'Editar ' + item.nome"
+            title="Editar"
+          >
+            <app-icon name="pencil" [size]="17" />
+          </a>
+          <button
+            type="button"
+            class="square remove"
+            (click)="AbrirDialog(item)"
+            [attr.aria-label]="'Excluir ' + item.nome"
+            title="Excluir"
+          >
+            <app-icon name="trash" [size]="17" />
+          </button>
+        </div>
       </td>
     </ng-container>
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
     <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
   </table>
-
-  <mat-paginator [pageSizeOptions]="[5, 10, 15, 20]" showFirstLastButtons></mat-paginator>
-</div>
+  <mat-paginator
+    aria-label="Paginação de categorias"
+    [pageSizeOptions]="[5, 10, 15, 20]"
+    showFirstLastButtons
+  ></mat-paginator>
+</app-lista>

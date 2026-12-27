@@ -1,6 +1,8 @@
 # Controle Financeiro
 
-A interface usa Angular 22.3.4, Angular Material e CDK 22.3.5, CLI 22.3.2, TypeScript 6.0.3 e RxJS 7. Os componentes são standalone. Os formulários assíncronos mantêm a detecção de mudanças com Zone.js. Os gráficos usam ng2-charts e Chart.js. O próprio site fornece as fontes e os ícones.
+A interface usa Angular 22.3.4, Angular Material e CDK 22.3.5, CLI 22.3.2, TypeScript 6.0.3 e RxJS 7. Os componentes são standalone. Os formulários assíncronos mantêm a detecção de mudanças com Zone.js. Os gráficos usam ng2-charts e Chart.js. O próprio site fornece a fonte Plus Jakarta Sans e os ícones Lucide e Material Icons.
+
+No celular, abra o menu pelo botão do canto superior esquerdo. As listagens viram cartões e o botão de ordenação permite escolher a coluna. Em telas maiores, use os botões de lista e grade para alternar a exibição. O painel mostra o saldo de todo o período e as cinco movimentações mais recentes. A seleção de ano afeta apenas o gráfico.
 
 ## Instalação
 
@@ -22,7 +24,7 @@ Para gerar o site otimizado, execute `npm run build`. O Angular grava o arquivo 
 | --- | --- |
 | `npm run lint` | ESLint para TypeScript e templates, além da tipagem dos testes de navegador |
 | `npm test` | Testes unitários com Vitest e jsdom |
-| `npm run e2e` | Fluxos de usuário no Google Chrome com Playwright e API em .NET 10 |
+| `npm run e2e` | Fluxos no Google Chrome em desktop e celular emulado com toque, usando Playwright e a API em .NET 10 |
 | `npm audit` | Vulnerabilidades conhecidas em todas as dependências instaladas |
 | `npm audit --omit=dev` | Vulnerabilidades conhecidas nas dependências de produção |
 

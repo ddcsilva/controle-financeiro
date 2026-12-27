@@ -4,41 +4,17 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { FuncoesService } from './../../../services/funcoes.service';
 import { Router } from '@angular/router';
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { MatProgressBar } from '@angular/material/progress-bar';
-import {
-  MatCard,
-  MatCardHeader,
-  MatCardTitle,
-  MatCardContent,
-  MatCardActions,
-} from '@angular/material/card';
-import { MatDivider } from '@angular/material/divider';
-import { MatFormField, MatLabel, MatError } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
-import { MatButton } from '@angular/material/button';
 
+import { CampoComponent, EditorComponent } from 'src/app/components/ui/formulario';
+import { MatProgressBar } from '@angular/material/progress-bar';
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-nova-funcao',
-  templateUrl: './nova-funcao.component.html',
-  styleUrls: ['../listagem-funcoes/listagem-funcoes.component.css'],
-  imports: [
-    MatProgressBar,
-    MatCard,
-    MatCardHeader,
-    MatCardTitle,
-    ReactiveFormsModule,
-    MatDivider,
-    MatCardContent,
-    MatFormField,
-    MatLabel,
-    MatInput,
-    MatError,
-    MatCardActions,
-    MatButton,
-  ],
+  templateUrl: '../editor.html',
+  imports: [ReactiveFormsModule, CampoComponent, EditorComponent, MatProgressBar],
 })
 export class NovaFuncaoComponent implements OnInit {
+  readonly editando = false;
   private router = inject(Router);
   private funcoesService = inject(FuncoesService);
   private snackBar = inject(MatSnackBar);

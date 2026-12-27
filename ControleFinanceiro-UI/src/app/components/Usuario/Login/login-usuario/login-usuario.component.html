@@ -1,107 +1,53 @@
-<div class="loginFormulario">
-  <div class="divFormulario">
-    <h1>Faça seu login</h1>
-
-    <mat-divider></mat-divider>
-
-    @if (erros.length > 0) {
-      <div class="cardErros">
-        <mat-card>
-          <mat-card-header>
-            <mat-card-title> Algo deu errado :( </mat-card-title>
-          </mat-card-header>
-          <mat-divider></mat-divider>
-          <mat-card-content>
-            <div class="divErros">
-              @for (erro of erros; track $index) {
-                <h4 class="textoErros">
-                  {{ erro }}
-                </h4>
-              }
-            </div>
-          </mat-card-content>
-        </mat-card>
-      </div>
-    }
-
-    <div class="formulario">
-      <form [formGroup]="formulario" (ngSubmit)="EnviarFormulario()">
-        <div>
-          <mat-form-field>
-            <mat-label>Email</mat-label>
-            <input
-              type="email"
-              formControlName="email"
-              placeholder="Digite seu email"
-              matInput
-              required
-              minlength="10"
-              maxlength="50"
-            />
-            @if (propriedade.email.touched && propriedade.email.invalid) {
-              <mat-error> <sup>*</sup> Digite seu email </mat-error>
-            }
-            @if (propriedade.email.errors?.minlength) {
-              <mat-error> <sup>*</sup> Use mais caracteres </mat-error>
-            }
-            @if (propriedade.email.errors?.maxlength) {
-              <mat-error> <sup>*</sup> Use menos caracteres </mat-error>
-            }
-          </mat-form-field>
-        </div>
-
-        <div>
-          <mat-form-field>
-            <mat-label>Senha</mat-label>
-            <input
-              type="password"
-              formControlName="senha"
-              placeholder="Digite sua senha"
-              matInput
-              required
-              minlength="6"
-              maxlength="50"
-            />
-            @if (propriedade.senha.touched && propriedade.senha.invalid) {
-              <mat-error> <sup>*</sup> Digite sua senha </mat-error>
-            }
-            @if (propriedade.senha.errors?.minlength) {
-              <mat-error> <sup>*</sup> Use mais caracteres </mat-error>
-            }
-            @if (propriedade.senha.errors?.maxlength) {
-              <mat-error> <sup>*</sup> Use menos caracteres </mat-error>
-            }
-          </mat-form-field>
-        </div>
-
-        <br /><br /><br />
-
-        <mat-divider></mat-divider>
-
-        <div class="botoes">
-          <div>
-            <button
-              type="submit"
-              mat-stroked-button
-              color="primary"
-              [disabled]="formulario.invalid"
-            >
-              Logar
-            </button>
-          </div>
-
-          <div>
-            <button
-              type="button"
-              mat-stroked-button
-              color="accent"
-              routerLink="/usuarios/registrarusuario"
-            >
-              Não possuo conta
-            </button>
-          </div>
-        </div>
-      </form>
+<app-acesso>
+  <h1>Acesse sua conta</h1>
+  <p>Entre com seu e-mail e senha para continuar.</p>
+  <form [formGroup]="formulario" (ngSubmit)="EnviarFormulario()">
+    <app-erros [erros]="erros" />
+    <div class="fields">
+      <app-campo class="wide" campo="email" rotulo="E-mail" [controle]="propriedade.email">
+        <app-icon name="mail" [size]="18" />
+        <input
+          id="email"
+          formControlName="email"
+          type="email"
+          placeholder="seu@email.com"
+          required
+          aria-describedby="email-erro"
+          autocomplete="username"
+          maxlength="50"
+          minlength="10"
+        />
+      </app-campo>
+      <app-campo class="wide" campo="senha" rotulo="Senha" [controle]="propriedade.senha">
+        <app-icon name="lockKeyhole" [size]="18" />
+        <input
+          id="senha"
+          formControlName="senha"
+          [type]="mostrarSenha ? 'text' : 'password'"
+          placeholder="Sua senha"
+          required
+          aria-describedby="senha-erro"
+          autocomplete="current-password"
+          maxlength="50"
+          minlength="6"
+        />
+        <button
+          type="button"
+          class="square ghost"
+          (click)="mostrarSenha = !mostrarSenha"
+          [attr.aria-label]="mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'"
+        >
+          <app-icon [name]="mostrarSenha ? 'eyeOff' : 'eye'" [size]="19" />
+        </button>
+      </app-campo>
     </div>
-  </div>
-</div>
+    <button class="btn primary enter" type="submit" [disabled]="formulario.invalid">
+      Entrar
+      <app-icon name="arrowRight" [size]="19" />
+    </button>
+  </form>
+  <p class="account-link">
+    Ainda não tem uma conta?
+    <a routerLink="/usuarios/registrarusuario">Criar conta</a>
+  </p>
+</app-acesso>

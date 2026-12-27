@@ -4,43 +4,18 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { CartoesService } from './../../../services/cartoes.service';
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { MatProgressBar } from '@angular/material/progress-bar';
-import {
-  MatCard,
-  MatCardHeader,
-  MatCardTitle,
-  MatCardContent,
-  MatCardActions,
-} from '@angular/material/card';
-import { MatDivider } from '@angular/material/divider';
-import { MatFormField, MatLabel, MatError } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
-import { NgxMaskDirective } from 'ngx-mask';
-import { MatButton } from '@angular/material/button';
 
+import { CampoComponent, EditorComponent } from 'src/app/components/ui/formulario';
+import { NgxMaskDirective } from 'ngx-mask';
+import { MatProgressBar } from '@angular/material/progress-bar';
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-novo-cartao',
-  templateUrl: './novo-cartao.component.html',
-  styleUrls: ['../listagem-cartoes/listagem-cartoes.component.css'],
-  imports: [
-    MatProgressBar,
-    MatCard,
-    MatCardHeader,
-    MatCardTitle,
-    ReactiveFormsModule,
-    MatDivider,
-    MatCardContent,
-    MatFormField,
-    MatLabel,
-    MatInput,
-    MatError,
-    NgxMaskDirective,
-    MatCardActions,
-    MatButton,
-  ],
+  templateUrl: '../editor.html',
+  imports: [ReactiveFormsModule, CampoComponent, EditorComponent, MatProgressBar, NgxMaskDirective],
 })
 export class NovoCartaoComponent implements OnInit {
+  readonly editando = false;
   private cartoesService = inject(CartoesService);
   private router = inject(Router);
   private snackBar = inject(MatSnackBar);
@@ -83,7 +58,8 @@ export class NovoCartaoComponent implements OnInit {
 
   EnviarFormulario(): void {
     this.erros = [];
-    const cartao = this.formulario.value;
+    const cartao = { ...this.formulario.value };
+    if (typeof cartao.limite === 'string') cartao.limite = cartao.limite.replace(',', '.');
 
     this.cartoesService.NovoCartao(cartao).subscribe({
       next: (resultado) => {

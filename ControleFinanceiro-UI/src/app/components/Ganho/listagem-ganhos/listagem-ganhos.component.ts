@@ -1,9 +1,7 @@
 import { Tabela } from '../../tabela';
 import { Ganho } from '../../../models/Ganho';
-import { ReactiveFormsModule } from '@angular/forms';
 import { GanhosService } from './../../../services/ganhos.service';
-import { MatSort, MatSortHeader } from '@angular/material/sort';
-import { MatPaginator } from '@angular/material/paginator';
+import { Component, OnInit, inject, ViewChild } from '@angular/core';
 import {
   MatTable,
   MatColumnDef,
@@ -16,56 +14,42 @@ import {
   MatRowDef,
   MatRow,
 } from '@angular/material/table';
-import { Component, OnInit, ViewChild, inject } from '@angular/core';
-import { MatProgressBar } from '@angular/material/progress-bar';
-import { MatGridList, MatGridTile } from '@angular/material/grid-list';
-import { MatButton, MatMiniFabButton } from '@angular/material/button';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort, MatSortHeader } from '@angular/material/sort';
 import { RouterLink } from '@angular/router';
-import { MatDivider } from '@angular/material/divider';
-import { MatFormField } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
-import { MatAutocompleteTrigger, MatAutocomplete } from '@angular/material/autocomplete';
-import { MatOption } from '@angular/material/select';
+import { IconComponent } from '../../ui/icon';
+import { ListaComponent } from '../../ui/lista';
+import { ReaisPipe, reais } from '../../ui/formatos';
 import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-listagem-ganhos',
   templateUrl: './listagem-ganhos.component.html',
-  styleUrls: ['./listagem-ganhos.component.css'],
   imports: [
-    MatProgressBar,
-    MatGridList,
-    MatGridTile,
-    MatButton,
+    IconComponent,
+    ListaComponent,
     RouterLink,
-    MatDivider,
-    ReactiveFormsModule,
-    MatFormField,
-    MatInput,
-    MatAutocompleteTrigger,
-    MatAutocomplete,
-    MatOption,
     MatTable,
-    MatSort,
     MatColumnDef,
     MatHeaderCellDef,
     MatHeaderCell,
-    MatSortHeader,
     MatCellDef,
     MatCell,
-    MatIcon,
-    MatMiniFabButton,
     MatHeaderRowDef,
     MatHeaderRow,
     MatRowDef,
     MatRow,
+    MatSort,
+    MatSortHeader,
     MatPaginator,
+    ReaisPipe,
+    MatIcon,
   ],
 })
 export class ListagemGanhosComponent implements OnInit {
   private readonly servico = inject(GanhosService);
   readonly tabela = new Tabela<Ganho>((item) => item.categoria.nome);
-  readonly displayedColumns = ['descricao', 'categoria', 'valor', 'data', 'acoes'];
+  readonly displayedColumns = ['descricao', 'categoria', 'data', 'valor', 'acoes'];
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
@@ -86,7 +70,7 @@ export class ListagemGanhosComponent implements OnInit {
   AbrirDialog(item: Ganho): void {
     this.tabela.excluir(
       item,
-      `do ganho de R$ ${item.valor}`,
+      `do ganho de ${reais(item.valor)}`,
       this.servico.ExcluirGanho(item.ganhoId),
     );
   }

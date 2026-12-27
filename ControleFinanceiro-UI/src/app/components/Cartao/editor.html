@@ -1,0 +1,63 @@
+@if (formulario) {
+  <form [formGroup]="formulario" (ngSubmit)="EnviarFormulario()">
+    <app-editor
+      [titulo]="editando ? 'Editar cartão' : 'Novo cartão'"
+      detalhe="Informe os dados e o limite do cartão."
+      secao="Dados do cartão"
+      icone="creditCard"
+      [invalido]="formulario.invalid"
+      [erros]="erros"
+      (voltar)="VoltarListagem()"
+    >
+      <app-campo campo="nome" rotulo="Nome do cartão" [controle]="propriedade.nome">
+        <input
+          id="nome"
+          formControlName="nome"
+          type="text"
+          placeholder="Ex. Cartão pessoal"
+          required
+          aria-describedby="nome-erro"
+          maxlength="20"
+        />
+      </app-campo>
+      <app-campo campo="bandeira" rotulo="Bandeira" [controle]="propriedade.bandeira">
+        <input
+          id="bandeira"
+          formControlName="bandeira"
+          type="text"
+          placeholder="Ex. Visa"
+          required
+          aria-describedby="bandeira-erro"
+          maxlength="15"
+        />
+      </app-campo>
+      <app-campo campo="numero" rotulo="Número do cartão" [controle]="propriedade.numero">
+        <input
+          id="numero"
+          formControlName="numero"
+          type="text"
+          placeholder="0000 0000 0000 0000"
+          required
+          aria-describedby="numero-erro"
+          mask="0000 0000 0000 0000"
+          inputmode="numeric"
+          autocomplete="off"
+        />
+      </app-campo>
+      <app-campo campo="limite" rotulo="Limite do cartão" [controle]="propriedade.limite">
+        <span>R$</span>
+        <input
+          id="limite"
+          formControlName="limite"
+          type="text"
+          placeholder="0,00"
+          required
+          aria-describedby="limite-erro"
+          inputmode="decimal"
+        />
+      </app-campo>
+    </app-editor>
+  </form>
+} @else {
+  <mat-progress-bar mode="indeterminate" aria-label="Carregando formulário" />
+}

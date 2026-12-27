@@ -6,44 +6,27 @@ import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/cor
 import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatProgressBar } from '@angular/material/progress-bar';
-import {
-  MatCard,
-  MatCardHeader,
-  MatCardTitle,
-  MatCardContent,
-  MatCardActions,
-} from '@angular/material/card';
-import { MatDivider } from '@angular/material/divider';
-import { MatFormField, MatLabel, MatError } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
-import { MatSelect, MatOption } from '@angular/material/select';
-import { MatButton } from '@angular/material/button';
 
+import { CampoComponent, EditorComponent } from 'src/app/components/ui/formulario';
+import { MatSelect, MatOption } from '@angular/material/select';
+import { MatProgressBar } from '@angular/material/progress-bar';
+import { MatIcon } from '@angular/material/icon';
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-nova-categoria',
-  templateUrl: './nova-categoria.component.html',
-  styleUrls: ['../listagem-categorias/listagem-categorias.component.css'],
+  templateUrl: '../editor.html',
   imports: [
-    MatProgressBar,
-    MatCard,
-    MatCardHeader,
-    MatCardTitle,
     ReactiveFormsModule,
-    MatDivider,
-    MatCardContent,
-    MatFormField,
-    MatLabel,
-    MatInput,
-    MatError,
+    CampoComponent,
+    EditorComponent,
+    MatProgressBar,
     MatSelect,
     MatOption,
-    MatCardActions,
-    MatButton,
+    MatIcon,
   ],
 })
 export class NovaCategoriaComponent implements OnInit {
+  readonly editando = false;
   private tiposService = inject(TiposService);
   private categoriasService = inject(CategoriasService);
   private router = inject(Router);

@@ -10,44 +10,25 @@ import { Mes } from './../../../models/Mes';
 import { Categoria } from 'src/app/models/Categoria';
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { Cartao } from 'src/app/models/Cartao';
-import { MatProgressBar } from '@angular/material/progress-bar';
-import {
-  MatCard,
-  MatCardHeader,
-  MatCardTitle,
-  MatCardContent,
-  MatCardActions,
-} from '@angular/material/card';
-import { MatDivider } from '@angular/material/divider';
-import { MatFormField, MatLabel, MatError } from '@angular/material/form-field';
-import { MatSelect, MatOption } from '@angular/material/select';
-import { MatInput } from '@angular/material/input';
-import { MatButton } from '@angular/material/button';
 
+import { CampoComponent, EditorComponent } from 'src/app/components/ui/formulario';
+import { MatSelect, MatOption } from '@angular/material/select';
+import { MatProgressBar } from '@angular/material/progress-bar';
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-atualizar-despesa',
-  templateUrl: './atualizar-despesa.component.html',
-  styleUrls: ['../listagem-despesas/listagem-despesas.component.css'],
+  templateUrl: '../editor.html',
   imports: [
-    MatProgressBar,
-    MatCard,
-    MatCardHeader,
-    MatCardTitle,
     ReactiveFormsModule,
-    MatDivider,
-    MatCardContent,
-    MatFormField,
-    MatLabel,
+    CampoComponent,
+    EditorComponent,
+    MatProgressBar,
     MatSelect,
     MatOption,
-    MatError,
-    MatInput,
-    MatCardActions,
-    MatButton,
   ],
 })
 export class AtualizarDespesaComponent implements OnInit {
+  readonly editando = true;
   private despesasService = inject(DespesasService);
   private cartoesService = inject(CartoesService);
   private categoriasService = inject(CategoriasService);
@@ -56,7 +37,6 @@ export class AtualizarDespesaComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private snackBar = inject(MatSnackBar);
 
-  valorDespesa: number;
   formulario: FormGroup;
   cartoes: Cartao[];
   categorias: Categoria[];
@@ -82,8 +62,6 @@ export class AtualizarDespesaComponent implements OnInit {
     });
 
     this.despesasService.PegarDespesaPeloId(this.despesaId).subscribe((resultado) => {
-      this.valorDespesa = resultado.valor;
-
       this.formulario = new FormGroup({
         despesaId: new FormControl(resultado.despesaId),
         cartaoId: new FormControl(resultado.cartaoId, [Validators.required]),
@@ -108,7 +86,8 @@ export class AtualizarDespesaComponent implements OnInit {
 
   EnviarFormulario(): void {
     this.erros = [];
-    const despesa = this.formulario.value;
+    const despesa = { ...this.formulario.value };
+    if (typeof despesa.valor === 'string') despesa.valor = despesa.valor.replace(',', '.');
     this.despesasService.AtualizarDespesa(this.despesaId, despesa).subscribe({
       next: (resultado) => {
         this.router.navigate(['despesas/listagemdespesas']);

@@ -1,2 +1,117 @@
-.spacer { flex: 1 1 auto; }
-.conta { display: flex; align-items: center; gap: 30px; }
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+header {
+  height: 79px;
+  display: flex;
+  align-items: center;
+  padding-inline: var(--space);
+  background: white;
+  border-bottom: 1px solid var(--stroke);
+}
+.nav-toggle {
+  margin-left: -10px;
+  color: #47516b;
+}
+.crumbs,
+.today,
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.835rem;
+  color: var(--muted);
+}
+.crumbs {
+  margin-left: 12px;
+  padding-left: 20px;
+  border-left: 1px solid var(--stroke);
+}
+.crumbs strong,
+.user strong {
+  font-weight: 680;
+  color: var(--ink);
+}
+.today {
+  margin-left: auto;
+  font-weight: 550;
+  border-right: 1px solid var(--stroke);
+  padding-right: 24px;
+  margin-right: 24px;
+  min-height: 28px;
+}
+.profile {
+  min-height: 44px;
+  border-radius: 10px;
+}
+.avatar {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  font-weight: 750;
+  color: var(--primary);
+  background: #eae5ff;
+  border: 1px solid #dfd6ff;
+  border-radius: 50%;
+}
+.profile:hover .avatar {
+  background: #ded6ff;
+}
+.user {
+  text-align: left;
+  font-size: 0.75rem;
+  margin-right: 6px;
+}
+.user strong {
+  display: block;
+  max-width: clamp(150px, 15vw, 250px);
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 0.83rem;
+}
+.info {
+  overflow-wrap: anywhere;
+  padding: 12px 18px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  border-bottom: 1px solid var(--stroke);
+}
+@media (max-width: 1100px) {
+  .today {
+    display: none;
+  }
+  .profile {
+    margin-left: auto;
+  }
+}
+@media (max-width: 960px) {
+  header {
+    height: 65px;
+    justify-content: space-between;
+  }
+  .brand {
+    font-size: 1rem;
+    gap: 8px;
+  }
+  .brand img {
+    width: 30px;
+    height: 30px;
+  }
+  .user,
+  .profile app-icon {
+    display: none;
+  }
+  .avatar {
+    width: 34px;
+    height: 34px;
+  }
+  .profile {
+    margin: 0;
+  }
+}

@@ -1,4 +1,138 @@
-mat-sidenav-container { min-height: calc(100vh - 64px); }
-mat-sidenav { padding: 42px 24px; width: 280px; }
-mat-sidenav-content { min-width: 0; }
-mat-icon { vertical-align: middle; margin-right: 6px; }
+mat-sidenav-container {
+  background: var(--canvas);
+  height: 100vh;
+  height: 100dvh;
+}
+mat-sidenav {
+  width: min(248px, 89vw);
+  background: var(--night);
+  border-radius: 0;
+  color: white;
+}
+mat-sidenav-content {
+  color: var(--ink);
+  scroll-padding-top: 94px;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 0 18px;
+}
+.side-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 12px 14px;
+}
+.side-top button {
+  color: white;
+}
+.side-top .brand {
+  font-size: 1.16rem;
+}
+.side-top .brand span {
+  font-weight: 520;
+  color: #e2e0ff;
+  font-size: 1rem;
+}
+nav section {
+  margin-top: 32px;
+}
+nav h2 {
+  margin: 0 14px 13px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #a6abc6;
+  letter-spacing: 0;
+}
+nav section a,
+.sign-out {
+  display: flex;
+  align-items: center;
+  color: #d5d8ea;
+  gap: 14px;
+  min-height: 48px;
+  padding: 11px 14px;
+  font-weight: 550;
+  font-size: 0.92rem;
+  border-radius: 10px;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+nav a + a {
+  margin-top: 5px;
+}
+nav section a:hover,
+.sign-out:hover {
+  color: white;
+  background: #ffffff0e;
+}
+nav a[aria-current] {
+  font-weight: 650;
+  color: white;
+  background: linear-gradient(105deg, #7152ee, #5b41d1);
+  box-shadow:
+    0 4px 8px #0a082522,
+    inset 0 1px #ffffff24;
+}
+.ornament {
+  flex: 1;
+  margin: 0 -18px;
+  background: url('/assets/linhas.svg') bottom center/cover no-repeat;
+  opacity: 0.4;
+  max-height: 185px;
+  mask-image: linear-gradient(transparent, #000 70%, transparent);
+}
+.sign-out {
+  position: relative;
+  margin: auto 0 max(18px, env(safe-area-inset-bottom));
+}
+.sign-out::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -8px;
+  height: 1px;
+  background: #ffffff19;
+}
+.side nav {
+  padding-bottom: 28px;
+}
+main {
+  margin: auto;
+  width: min(100%, 1550px);
+  padding: 34px var(--space) calc(44px + env(safe-area-inset-bottom));
+  outline: none;
+}
+.skip {
+  position: fixed;
+  z-index: 10;
+  top: 6px;
+  left: 12px;
+  transform: translateY(-160%);
+  background: white;
+  padding: 12px;
+  border-radius: 6px;
+}
+.skip:focus {
+  transform: none;
+}
+@media (max-width: 960px) {
+  /* Ao mudar para o menu sobreposto, descarte de imediato a margem do menu lateral. */
+  mat-sidenav-content {
+    margin-inline: 0 !important;
+    transition: none !important;
+  }
+  main {
+    padding-top: 24px;
+  }
+  nav section {
+    margin-top: 20px;
+  }
+  .side-top {
+    padding-top: 20px;
+  }
+}
