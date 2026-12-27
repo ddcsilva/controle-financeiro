@@ -1,93 +1,114 @@
-<div align="center">
-  <img src="ControleFinanceiro-UI/src/assets/marca.svg" width="60" alt="">
-  <h1>Controle Financeiro</h1>
-  <p>Controle ganhos, despesas e cartões. Compare os meses do ano e acompanhe seu saldo.</p>
-  <p><strong>Angular 22 · TypeScript · ASP.NET Core 10 · Entity Framework Core · SQLite e SQL Server</strong></p>
-  <p>
-    <a href="#como-executar">Executar localmente</a> ·
-    <a href="#interface">Ver as telas</a> ·
-    <a href="#engenharia">Explorar o código</a> ·
-    <a href="#testes">Rodar os testes</a>
-  </p>
-</div>
+# <img src="ControleFinanceiro-UI/src/assets/marca.svg" width="34" alt=""> Controle Financeiro
 
-![Painel com saldo, ganhos, despesas, cartões, gráfico mensal e lançamentos recentes](docs/imagens/painel-desktop.png)
+![Angular 22](https://img.shields.io/badge/Angular%2022-57606A?style=flat)
+![ASP.NET Core 10](https://img.shields.io/badge/ASP.NET%20Core%2010-57606A?style=flat)
+![SQLite](https://img.shields.io/badge/SQLite-57606A?style=flat)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-57606A?style=flat)
 
-Quando retomei este projeto de estudo em Angular e C#, ele dependia do Windows e do SQL Server LocalDB. Também precisei rever como a API separava os dados de cada conta e como as tabelas funcionavam em telas pequenas.
+Track income and card expenses in Brazilian reais. The dashboard shows your current balance, your five most recent transactions and a month-by-month comparison of income and spending for the year you choose.
 
-A versão atual roda localmente com SQLite, preserva a opção de SQL Server e oferece **19 telas responsivas**. As capturas desta página usam dados fictícios.
+[Getting started](#getting-started) · [Try a transaction](#usage) · [Mobile view](#interface) · [Technical decisions](#technical-decisions) · [Tests](#tests)
 
-## Como executar
+![Desktop dashboard showing a balance of R$ 20.245,00, two cards, monthly income and expenses, and five recent transactions](docs/imagens/painel-desktop.png)
 
-No Linux, use **Node.js 24**, **npm 11** e o **SDK do .NET 10**. A primeira execução precisa de internet para baixar as dependências.
+The interface is in Brazilian Portuguese. The examples below use the labels you’ll see on screen. All screenshots show fictional data.
 
-```bash
+<a id="como-executar"></a>
+
+## Getting started
+
+On Linux, use **Node.js 24** (24.15.0 or newer), **npm 11** and the **.NET 10 SDK**. The first run downloads dependencies, builds the interface and starts the API with a local SQLite database.
+
+```sh
 git clone https://github.com/ddcsilva/controle-financeiro.git
 cd controle-financeiro
 ./rodar-local.sh
 ```
 
-Abra [http://127.0.0.1:5268](http://127.0.0.1:5268/) e selecione **Criar conta**. Use dados de demonstração e uma imagem de até 2 MB. O primeiro cadastro recebe acesso à administração de categorias e funções.
+Open [Controle Financeiro](http://127.0.0.1:5268/) and select **Criar conta**. Use fictional details. Select **Escolher foto** to upload a sample profile image up to 2 MB. The first account in a new database can manage categories and roles.
 
-### Experimente o fluxo completo
+Press `Ctrl+C` to stop the server. Your data stays in `.local/GerenciadorFinanceiro.db` between runs. Keep the database and session key private.
 
-1. Em **Categorias**, crie “Salário” como ganho e “Mercado” como despesa. Para os ícones, use `work` e `shopping_cart`.
-2. Em **Cartões**, cadastre um cartão fictício e defina o limite.
-3. No painel, use **Novo lançamento** para registrar um ganho de R$ 3.500,00 e uma despesa de R$ 245,50.
-4. Em uma conta sem outros lançamentos, o saldo será **R$ 3.254,50**. Troque o ano do gráfico para comparar períodos. O saldo total continua considerando todo o histórico.
+<details>
+<summary>View the sign-in screen</summary>
 
-Para encerrar, pressione `Ctrl+C`. O banco fica em `.local/GerenciadorFinanceiro.db` e persiste entre execuções. O [guia técnico](docs/execucao.md) explica como usar SQL Server, gerar a publicação e verificar as dependências.
+![Sign-in form with email and password fields, a password visibility toggle and the Criar conta link](docs/imagens/login-desktop.png)
+
+</details>
+
+<a id="experimente-o-fluxo-completo"></a>
+
+## Usage
+
+Try this with the first account in an empty database.
+
+1. In **Categorias**, create **Salário** with type **Ganho** and icon `work`. Create **Mercado** with type **Despesa** and icon `shopping_cart`.
+2. In **Cartões**, add a fictional card and set its limit. Use a test number such as `4111 1111 1111 1111`.
+3. On the dashboard, select **Novo lançamento → Novo ganho**. Enter `3500` under **Valor** for an income of R$ 3.500,00. Select **Salário**, add a description and date, and click **Salvar**.
+4. Select **Novo lançamento → Nova despesa**. Enter `245,50` for an expense of R$ 245,50. Select **Mercado** and your test card, add a description and a date in the same month, and click **Salvar**.
+
+**Saldo total** should now show **R$ 3.254,50**. Select the year of your entries in **Fluxo financeiro** to see both amounts for that month. Changing the year updates the chart. The balance still includes every transaction.
 
 ## Interface
 
-Em telas grandes, as listagens alternam entre tabela e grade. No celular, cada registro vira um cartão com os campos identificados e as ações de edição e exclusão ao alcance do toque. A busca, a ordenação e a paginação continuam disponíveis.
+The 19 screens adapt to desktop and mobile. On desktop, switch between list and grid views. On a phone, open the menu in the upper left. Each expense appears as a card with labeled fields and **Editar** and **Excluir** actions. Search, sorting and pagination remain available.
 
-<div align="center">
-  <img src="docs/imagens/painel-celular.png" width="34%" alt="Painel no celular com atalhos, totais, gráfico e movimentações">
-  &nbsp;&nbsp;
-  <img src="docs/imagens/despesas-celular.png" width="34%" align="top" alt="Busca, ordenação e cartões de despesas com botões Editar e Excluir">
-</div>
+<p>
+  <img src="docs/imagens/painel-celular.png" width="32%" align="top" alt="Mobile dashboard with the Novo lançamento shortcut above the balance and monthly chart">
+  <img src="docs/imagens/despesas-celular.png" width="32%" align="top" alt="Mobile expense cards with search, sorting and separate edit and delete buttons">
+</p>
 
-<details>
-  <summary>Ver a tela de acesso</summary>
-  <p><img src="docs/imagens/login-desktop.png" alt="Tela de acesso com formulário, opção de mostrar senha e link para criar conta"></p>
-</details>
+## Tech stack
 
-## Engenharia
-
-| Decisão | Como funciona | Código |
+| Component | Technology | Role |
 | --- | --- | --- |
-| Isolar dados por conta | A API obtém o titular pela identidade autenticada. Antes de gravar uma despesa, confere se o cartão pertence à mesma conta. | [DespesasController](ControleFinanceiro.API/ControleFinanceiro.API/Controllers/DespesasController.cs) |
-| Permitir nomes de cartão repetidos entre usuários | Índices compostos garantem a unicidade do nome e do número dentro de cada conta. Duas pessoas podem chamar seu cartão de “Pessoal”. | [CartaoMap](ControleFinanceiro.DAL/Mapeamentos/CartaoMap.cs) |
-| Compartilhar a lógica entre bancos | O servidor local usa os mesmos controladores, modelos, validadores e repositórios do projeto com SQL Server. | [Projeto local](ControleFinanceiro.Local/ControleFinanceiro.Local.csproj) |
-| Comparar meses sem lançamentos | O gráfico preenche os meses ausentes com zero. Uma tabela oferece os mesmos valores a leitores de tela. | [Painel anual](ControleFinanceiro-UI/src/app/components/Dashboard/index) |
-| Manter a busca consistente | A filtragem percorre os registros autorizados de todas as páginas e atualiza as sugestões após uma exclusão. | [Listagens](ControleFinanceiro-UI/src/app/components/tabela.ts) |
+| [Web interface](ControleFinanceiro-UI/README.md) | Angular 22, TypeScript, Angular Material, Chart.js | Forms, responsive lists and the annual chart |
+| [API](ControleFinanceiro.API/ControleFinanceiro.API) | C#, ASP.NET Core 10, Identity | Authentication, permissions and transaction validation |
+| [Data access](ControleFinanceiro.DAL) | Entity Framework Core 10, SQLite, SQL Server | Queries, relationships and per-account constraints |
 
-**Permissões.** As categorias são compartilhadas. Cada pessoa acessa apenas seus próprios cartões, lançamentos, totais e perfil, inclusive quem administra o sistema. A sessão do navegador usa um cookie `HttpOnly`. O [guia técnico](docs/execucao.md) detalha a verificação de conta entre abas.
+<a id="engenharia"></a>
 
-## Testes
+## Technical decisions
 
-| Suíte | Cobertura |
-| --- | --- |
-| [Playwright](ControleFinanceiro-UI/e2e/financeiro.spec.ts) | Quatro fluxos em desktop e celular emulado, incluindo troca de conta, lançamentos, paginação e navegação por teclado. |
-| [Integração da API](testes/isolamento.py) | Requisições anônimas e acesso cruzado entre duas contas, com banco temporário por execução. |
-| [Vitest](ControleFinanceiro-UI/src/app) | Testes unitários dos componentes, serviços e preparação dos dados do gráfico. |
+**Account ownership.** Administrators manage shared categories and roles. Like every other user, they can access only their own cards, transactions, totals and profile. The [expense controller](ControleFinanceiro.API/ControleFinanceiro.API/Controllers/DespesasController.cs) scopes queries to the authenticated account and checks that the selected card belongs to that account before saving. [Composite indexes](ControleFinanceiro.DAL/Mapeamentos/CartaoMap.cs) let two people each name a card “Pessoal” while keeping card names and numbers unique within each account.
 
-Com Python 3 e Google Chrome instalados, execute na raiz após a instalação das dependências.
+**Sessions across tabs.** The browser keeps the token in an `HttpOnly` cookie. Each tab sends the account ID it expects in `X-Controle-Usuario`. The API checks it against the signed identity so an older tab cannot silently switch to another account. See the [session guide in Portuguese](docs/execucao.md#sessão-e-permissões).
 
-```bash
+**One API, two database options.** The original project relied on Windows and SQL Server LocalDB. The [local server](ControleFinanceiro.Local/ControleFinanceiro.Local.csproj) reuses the same controllers, models, validators and repositories with SQLite. It starts with a separate database and does not import SQL Server records.
+
+> Before upgrading an existing SQL Server database, back it up and review the `20261226190000_CartoesPorUsuario` migration. The [technical guide in Portuguese](docs/execucao.md) covers migrations, publishing and dependency checks.
+
+**Charts and search.** The [annual chart](ControleFinanceiro-UI/src/app/components/Dashboard/index) fills missing months with zeros and exposes the same values in a table for screen readers. [List filtering](ControleFinanceiro-UI/src/app/components/tabela.ts) searches all authorized rows in memory and refreshes autocomplete suggestions after a deletion.
+
+<a id="testes"></a>
+
+## Tests
+
+After installing the project dependencies, run these commands from the repository root. The API suite needs Python 3. The browser suite uses Google Chrome and the .NET 10 SDK.
+
+```sh
 python3 testes/isolamento.py
 npm --prefix ControleFinanceiro-UI run lint
 npm --prefix ControleFinanceiro-UI test
 npm --prefix ControleFinanceiro-UI run e2e
 ```
 
-Os testes de navegador iniciam a aplicação com uma porta livre, banco SQLite e chave de sessão temporários por cenário. Consulte também o [guia de desenvolvimento da interface](ControleFinanceiro-UI/README.md).
+| Suite | What it checks |
+| --- | --- |
+| [API integration](testes/isolamento.py) | Anonymous requests and access between two accounts against a temporary database |
+| [Vitest](ControleFinanceiro-UI/src/app) | Components, validation messages and chart data for months without transactions |
+| [Playwright](ControleFinanceiro-UI/e2e/financeiro.spec.ts) | Four scenarios on desktop and an emulated phone covering account switching, transactions, pagination and keyboard navigation |
 
-## Origem e histórico
+Each browser scenario gets a free port, a temporary SQLite database and a separate session key. The [frontend guide](ControleFinanceiro-UI/README.md) includes live reload and audit commands.
 
-Projeto de estudo baseado no [curso de Angular, .NET Core Web API e Angular Material](https://bit.ly/angwebapi2021), do canal [Programação Binária](https://bit.ly/canalytpor).
+<a id="origem-e-histórico"></a>
 
-O histórico desta edição de portfólio foi reconstruído a partir de cópias do código. A data de 26/12/2022 foi atribuída retrospectivamente à base inicial. A migração original de 2020 foi preservada. Os commits de 26/12/2026 registram a modernização.
+## Origin and credits
+
+This project began as an exercise from the [Angular, .NET Core Web API and Angular Material course](https://bit.ly/angwebapi2021) by [Programação Binária](https://bit.ly/canalytpor).
+
+When I revisited the project, I added a Linux setup with SQLite, tightened account ownership checks, upgraded the application to Angular 22 and .NET 10, and redesigned the screens for desktop and mobile.
+
+The portfolio history was reconstructed from saved copies of the code. The first commit was retrospectively dated December 26, 2022. The original 2020 database migration is preserved. The December 26, 2026 commits document the modernization.
 
 [Danilo Silva](https://github.com/ddcsilva)

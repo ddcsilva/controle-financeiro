@@ -1,31 +1,77 @@
 # Controle Financeiro
 
-A interface usa Angular 22.3.4, Angular Material e CDK 22.3.5, CLI 22.3.2, TypeScript 6.0.3 e RxJS 7. Os componentes são standalone. Os formulários assíncronos mantêm a detecção de mudanças com Zone.js. Os gráficos usam ng2-charts e Chart.js. O próprio site fornece a fonte Plus Jakarta Sans e os ícones Lucide e Material Icons.
+![Angular 22](https://img.shields.io/badge/Angular%2022-57606A?style=flat)
+![TypeScript](https://img.shields.io/badge/TypeScript-57606A?style=flat)
+![Chart.js](https://img.shields.io/badge/Chart.js-57606A?style=flat)
 
-No celular, abra o menu pelo botão do canto superior esquerdo. As listagens viram cartões e o botão de ordenação permite escolher a coluna. Em telas maiores, use os botões de lista e grade para alternar a exibição. O painel mostra o saldo de todo o período e as cinco movimentações mais recentes. A seleção de ano afeta apenas o gráfico.
+This Angular app lets you record income and card expenses, review your five latest transactions and compare monthly totals. The dashboard’s year selector changes the chart while the balance covers all years.
 
-## Instalação
+[Getting started](#getting-started) · [Development](#development) · [Tests](#tests) · [Full project and credits](../README.md)
 
-Ambiente testado com Node.js 24.22.3 e npm 11.19.1. As versões de Node aceitas estão no campo `engines` do [package.json](package.json). Use o arquivo de versões do npm para reproduzir a instalação.
+<a id="instalação"></a>
 
-```bash
+## Getting started
+
+Use the .NET 10 SDK for the local API. The frontend was tested with Node.js 24.22.3 and npm 11.19.1. See the `engines` field in [package.json](package.json) for supported Node.js versions.
+
+From `ControleFinanceiro-UI`, install the versions pinned in [package-lock.json](package-lock.json).
+
+```sh
 npm ci --ignore-scripts
 ```
 
-## Desenvolvimento
+<a id="desenvolvimento"></a>
 
-Inicie a aplicação local com `./rodar-local.sh` na raiz do repositório. Em outro terminal, na pasta `ControleFinanceiro-UI`, execute `npm start`. Abra [a interface com recarga automática](http://127.0.0.1:4201/). O proxy encaminha as chamadas de `/api` para a API local na porta 5268. Esse modo usa o mesmo banco e compartilha o cookie de sessão com a aplicação local.
+## Development
 
-Para gerar o site otimizado, execute `npm run build`. O Angular grava o arquivo `index.html` diretamente em `dist/ControleFinanceiro-UI`, onde o servidor .NET procura a interface.
+Start the application from the repository root in one terminal.
 
-## Verificações
+```sh
+./rodar-local.sh
+```
 
-| Comando | O que verifica |
+In a second terminal, run the following from `ControleFinanceiro-UI`.
+
+```sh
+npm start
+```
+
+Open [the development server](http://127.0.0.1:4201/) for live reload. The [proxy](proxy.conf.json) forwards `/api` requests to [the local server](http://127.0.0.1:5268/). Both addresses share the database and session cookie. Use fictional data for development.
+
+On desktop, use **Ver em lista** and **Ver em grade** to switch views. On a phone, open the menu at the upper left and select **Despesas**. Each expense appears as a card. Choose **Ordenar registros** to sort by a field.
+
+### Production build
+
+Run this command from `ControleFinanceiro-UI`.
+
+```sh
+npm run build
+```
+
+Angular writes `index.html` directly to `dist/ControleFinanceiro-UI`, where the .NET server looks for the compiled site.
+
+## Tech stack
+
+| Component | Implementation |
 | --- | --- |
-| `npm run lint` | ESLint para TypeScript e templates, além da tipagem dos testes de navegador |
-| `npm test` | Testes unitários com Vitest e jsdom |
-| `npm run e2e` | Fluxos no Google Chrome em desktop e celular emulado com toque, usando Playwright e a API em .NET 10 |
-| `npm audit` | Vulnerabilidades conhecidas em todas as dependências instaladas |
-| `npm audit --omit=dev` | Vulnerabilidades conhecidas nas dependências de produção |
+| Interface | Angular 22.3.4 standalone components, Angular Material and CDK 22.3.5 |
+| Tooling | Angular CLI 22.3.2 and TypeScript 6.0.3 |
+| Forms and data | RxJS 7 and Zone.js change detection for asynchronous form updates |
+| Charts | ng2-charts and Chart.js |
+| Local assets | Plus Jakarta Sans, Lucide and Material Icons served with the site |
 
-Os testes de navegador exigem Google Chrome e SDK .NET 10. O comando gera o site em `dist/e2e/browser`, compila a API local e inicia cada cenário em uma porta livre, com seu próprio SQLite e chave de sessão temporários. O servidor da porta 5268 pode continuar em execução durante os testes.
+<a id="verificações"></a>
+
+## Tests
+
+Run the commands below from `ControleFinanceiro-UI`.
+
+| Command | What it checks |
+| --- | --- |
+| `npm run lint` | ESLint for TypeScript and Angular templates, plus type checking for the browser tests |
+| `npm test` | Unit tests with Vitest and jsdom |
+| `npm run e2e` | Playwright scenarios in Google Chrome on desktop and an emulated touchscreen phone |
+| `npm audit` | Known vulnerabilities across installed dependencies |
+| `npm audit --omit=dev` | Known vulnerabilities in production dependencies |
+
+The browser tests require Google Chrome and the .NET 10 SDK. The command builds the site in `dist/e2e/browser` and compiles the local API. The [test fixture](e2e/servidor.ts) starts each scenario on a free port with a temporary SQLite database and session key. The local API on port 5268 can keep running during the tests.
